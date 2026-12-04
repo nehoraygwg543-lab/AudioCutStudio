@@ -1,29 +1,54 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Audio Cut Studio — חיתוך שירים מקצועי</title>
+<title>Audio Cut & Mix Studio Pro — אולפן חיתוך וחיבור שירים</title>
 <style>
-  :root {
-    --bg-obsidian: #05070b;
-    --bg-ambient: radial-gradient(circle at 18% 0%, rgba(43, 127, 255, 0.16), transparent 46%),
-                  radial-gradient(circle at 85% 15%, rgba(0, 210, 255, 0.12), transparent 42%),
-                  #05070b;
-    --surface-1: #0e121b;
-    --surface-2: #151b28;
-    --surface-3: #1d2536;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --accent-blue: #2b7fff;
-    --accent-glow: rgba(43, 127, 255, 0.38);
-    --accent-cyan: #00d2ff;
+  :root, [data-theme="dark"] {
+    --bg-app: #06080e;
+    --bg-ambient: radial-gradient(circle at 15% 0%, rgba(43, 127, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 10%, rgba(0, 210, 255, 0.10), transparent 40%),
+                  #06080e;
+    --surface-1: #0e131f;
+    --surface-2: #151c2c;
+    --surface-3: #1e273b;
+    --wave-bg: #080b12;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
     --text-main: #f8fafc;
-    --text-muted: #8b98b0;
+    --text-muted: #94a3b8;
+    --primary: #2b7fff;
+    --primary-glow: rgba(43, 127, 255, 0.35);
+    --cyan: #00d2ff;
     --emerald: #00d68f;
+    --amber: #f59e0b;
     --crimson: #ff3b5c;
-    --squircle-lg: 26px;
-    --squircle-md: 20px;
+    --playhead: #ffffff;
+    --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.4);
+  }
+
+  [data-theme="light"] {
+    --bg-app: #f1f5f9;
+    --bg-ambient: radial-gradient(circle at 15% 0%, rgba(43, 127, 255, 0.08), transparent 50%),
+                  #f1f5f9;
+    --surface-1: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #e2e8f0;
+    --wave-bg: #eef2f6;
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.22);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --primary: #1d63dc;
+    --primary-glow: rgba(29, 99, 220, 0.22);
+    --cyan: #0284c7;
+    --emerald: #059669;
+    --amber: #d97706;
+    --crimson: #e11d48;
+    --playhead: #0f172a;
+    --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07);
   }
 
   * {
@@ -37,74 +62,50 @@
     background: var(--bg-ambient);
     color: var(--text-main);
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 26px 18px 44px;
+    padding: 16px 18px 36px;
+    transition: background 0.25s ease, color 0.25s ease;
   }
 
-  .studio-shell {
-    width: 100%;
-    max-width: 1080px;
+  .app-container {
+    max-width: 1380px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
   }
 
-  /* =========================================================
-     כרטיס פתיחה מוגדל ומרשים עם אנימציית תנועה
-     ========================================================= */
+  /* באנר פתיחה אישי מונפש */
   .hero-welcome-banner {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #0b1324 0%, #13223f 48%, #0a1426 100%);
+    background: linear-gradient(135deg, #0b1324 0%, #142647 50%, #0b1528 100%);
     border: 1px solid rgba(0, 210, 255, 0.35);
-    border-radius: var(--squircle-lg);
-    padding: 28px 30px;
+    border-radius: 22px;
+    padding: 20px 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55),
-                0 0 35px rgba(43, 127, 255, 0.18),
-                inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    animation: heroEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    gap: 18px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    animation: heroSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  /* הילת אנרגיה מסתובבת ברקע */
-  .hero-welcome-banner::after {
-    content: "";
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    top: -120px;
-    left: -60px;
-    background: radial-gradient(circle, rgba(0, 210, 255, 0.22), transparent 65%);
-    animation: orbFloat 6s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-
-  /* הבזק אור אלכסוני */
   .hero-welcome-banner::before {
     content: "";
     position: absolute;
     top: 0;
     right: -130%;
-    width: 90%;
+    width: 85%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(43, 127, 255, 0.22), rgba(0, 210, 255, 0.32), transparent);
+    background: linear-gradient(90deg, transparent, rgba(43, 127, 255, 0.25), rgba(0, 210, 255, 0.35), transparent);
     transform: skewX(-24deg);
-    animation: lightSweep 4.2s ease-in-out infinite;
+    animation: lightSweep 4s ease-in-out infinite;
     pointer-events: none;
   }
 
-  @keyframes heroEntrance {
-    0% { opacity: 0; transform: translateY(-22px) scale(0.95); }
+  @keyframes heroSlideIn {
+    0% { opacity: 0; transform: translateY(-18px) scale(0.97); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @keyframes orbFloat {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(45px, 25px) scale(1.2); }
   }
 
   @keyframes lightSweep {
@@ -116,566 +117,568 @@
   .welcome-left {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     z-index: 2;
   }
 
-  /* אקולייזר חי מונפש */
   .eq-visualizer {
     display: flex;
     align-items: flex-end;
-    gap: 5px;
-    height: 44px;
-    padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(0, 210, 255, 0.28);
-    border-radius: 16px;
-    flex-shrink: 0;
+    gap: 4px;
+    height: 40px;
+    padding: 7px 11px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    border-radius: 14px;
   }
 
   .eq-bar {
-    width: 5px;
+    width: 4.5px;
     border-radius: 99px;
     background: linear-gradient(180deg, #00d2ff, #2b7fff);
-    animation: eqDance 1.1s ease-in-out infinite alternate;
+    animation: eqPulse 1s ease-in-out infinite alternate;
   }
   .eq-bar:nth-child(1) { height: 14px; animation-delay: 0.0s; }
-  .eq-bar:nth-child(2) { height: 28px; animation-delay: 0.2s; }
-  .eq-bar:nth-child(3) { height: 20px; animation-delay: 0.4s; }
-  .eq-bar:nth-child(4) { height: 30px; animation-delay: 0.15s; }
-  .eq-bar:nth-child(5) { height: 16px; animation-delay: 0.35s; }
+  .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.2s; }
+  .eq-bar:nth-child(3) { height: 18px; animation-delay: 0.4s; }
+  .eq-bar:nth-child(4) { height: 28px; animation-delay: 0.15s; }
+  .eq-bar:nth-child(5) { height: 15px; animation-delay: 0.35s; }
 
-  @keyframes eqDance {
+  @keyframes eqPulse {
     0% { transform: scaleY(0.35); opacity: 0.7; }
     100% { transform: scaleY(1.15); opacity: 1; }
   }
 
-  .welcome-texts {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
   .welcome-greeting {
-    font-size: 1.55rem;
+    font-size: 1.4rem;
     font-weight: 800;
-    letter-spacing: -0.4px;
-    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #38bdf8 100%);
+    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 55%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: textFloat 3.2s ease-in-out infinite alternate;
-  }
-
-  @keyframes textFloat {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-6px); }
   }
 
   .welcome-slogan {
-    font-size: 1.12rem;
+    font-size: 1.02rem;
     font-weight: 600;
     color: #cbd5e1;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    margin-top: 2px;
   }
 
   .banner-close {
     z-index: 2;
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.07);
-    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
     display: grid;
     place-items: center;
-    font-size: 1rem;
     cursor: pointer;
-    transition: all 0.22s ease;
-    flex-shrink: 0;
+    transition: 0.2s;
   }
+  .banner-close:hover { background: var(--crimson); color: #fff; transform: rotate(90deg); }
 
-  .banner-close:hover {
-    background: rgba(255, 59, 92, 0.22);
-    color: #fff;
-    border-color: rgba(255, 59, 92, 0.55);
-    transform: rotate(90deg) scale(1.08);
-  }
-
-  /* כותרת הסטודיו */
-  .studio-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 6px;
-  }
-
-  .brand-lockup {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .studio-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 15px;
-    background: linear-gradient(145deg, #2b7fff, #1d4ed8);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 1px rgba(255,255,255,0.35);
-  }
-
-  .brand-titles h1 {
-    margin: 0;
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.4px;
-  }
-
-  .brand-titles span {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface-1);
-    border: 1px solid var(--border-subtle);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-
-  .status-pill b { color: var(--emerald); font-weight: 600; }
-
-  /* כרטיס העלאת שיר */
-  .drop-hero {
-    background: var(--surface-1);
-    border: 1.5px dashed rgba(43, 127, 255, 0.38);
-    border-radius: var(--squircle-lg);
-    padding: 74px 28px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-  }
-
-  .drop-hero:hover, .drop-hero.dragover {
-    border-color: var(--accent-blue);
-    background: linear-gradient(180deg, rgba(43, 127, 255, 0.08), var(--surface-1));
-    transform: translateY(-2px);
-  }
-
-  .hero-icon-ring {
-    width: 66px;
-    height: 66px;
-    margin: 0 auto 18px;
-    border-radius: 22px;
-    background: var(--surface-2);
-    border: 1px solid var(--border-subtle);
-    display: grid;
-    place-items: center;
-    font-size: 1.8rem;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-  }
-
-  .drop-hero h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; }
-  .drop-hero p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
-
-  /* סביבת העבודה */
-  #studioWorkspace {
-    display: none;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .panel {
-    background: var(--surface-1);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--squircle-lg);
-    padding: 20px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  }
-
-  .deck-top {
+  /* סרגל עליון */
+  .topbar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
+    gap: 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 12px 20px;
+    box-shadow: var(--shadow-card);
   }
 
-  .file-chip {
+  .brand {
     display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #2b7fff, #1d4ed8);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 18px var(--primary-glow);
+  }
+
+  .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+  .brand span { font-size: 0.8rem; color: var(--text-muted); }
+
+  .topbar-stats {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
+  }
+
+  .stat-pill {
     background: var(--surface-2);
-    border: 1px solid var(--border-subtle);
-    padding: 7px 14px;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
     border-radius: 999px;
-  }
-
-  .file-chip .name {
+    font-size: 0.82rem;
     font-weight: 600;
-    font-size: 0.92rem;
-    max-width: 260px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .live-clock {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    background: #080b11;
-    border: 1px solid var(--border-subtle);
-    padding: 6px 16px;
-    border-radius: 999px;
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
+  .stat-pill b { color: var(--emerald); }
 
-  .live-clock .cur {
-    font-size: 1.15rem;
+  .theme-toggle {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 0.84rem;
     font-weight: 700;
-    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+  /* פריסת עבודה ראשית: פאנל עריכה מימין + רשימת שירים משמאל */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 14px;
+    align-items: start;
   }
 
-  .live-clock .sep, .live-clock .tot {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+  @media (max-width: 1040px) {
+    .studio-grid { grid-template-columns: 1fr; }
   }
 
-  .zoom-pill {
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--primary);
     display: flex;
     align-items: center;
-    gap: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border-subtle);
-    padding: 5px 10px;
-    border-radius: 999px;
+    gap: 8px;
   }
 
-  /* אזור גל הקול */
-  .wave-viewport {
+  /* כפתורים כלליים */
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2b7fff, #1d63dc);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--primary-glow);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+  }
+  .btn-amber:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, #00d68f, #059669);
+    color: #032619;
+    font-weight: 800;
+    padding: 11px 22px;
+    font-size: 0.94rem;
+    box-shadow: 0 6px 20px rgba(0, 214, 143, 0.28);
+  }
+  .btn-emerald:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .btn-danger {
+    background: rgba(255, 59, 92, 0.14);
+    color: var(--crimson);
+    border: 1px solid rgba(255, 59, 92, 0.35);
+  }
+  .btn-danger:hover:not(:disabled) { background: var(--crimson); color: #fff; }
+
+  .btn-soft {
+    background: var(--surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+  }
+  .btn-soft:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-strong); }
+
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 9px; }
+
+  /* סרגל זום ומפת שיר */
+  .zoom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .zoom-badge {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--cyan);
+    min-width: 46px;
+    text-align: center;
+  }
+
+  input[type="range"] {
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* מפת שיר מלאה (Minimap) */
+  .minimap-box {
+    width: 100%;
+    height: 34px;
+    background: var(--wave-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .minimap-box canvas { width: 100%; height: 100%; display: block; }
+
+  /* גל קול ראשי */
+  .wave-scroll {
     width: 100%;
     overflow-x: auto;
-    border-radius: var(--squircle-md);
-    background: #07090e;
-    border: 1px solid var(--border-subtle);
+    background: var(--wave-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
     position: relative;
   }
 
   .wave-stage {
     position: relative;
-    height: 215px;
+    height: 200px;
     min-width: 100%;
     user-select: none;
     touch-action: none;
     cursor: crosshair;
   }
 
-  canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
+  .wave-stage canvas { width: 100%; height: 100%; display: block; }
+
+  .empty-wave-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    cursor: pointer;
+    background: var(--wave-bg);
+    z-index: 5;
+  }
+  .empty-wave-overlay:hover { color: var(--primary); }
+
+  /* ציר זמן משולב (Master Timeline) */
+  .master-section {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
 
-  .scrub-hint {
-    margin-top: 8px;
-    font-size: 0.78rem;
+  .master-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .master-track {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 58px;
+    background: var(--wave-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 8px;
+    overflow-x: auto;
+  }
+
+  .master-block {
+    position: relative;
+    height: 44px;
+    border-radius: 9px;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 90px;
+    transition: 0.15s;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .master-block.selected { outline: 2.5px solid var(--playhead); }
+  .master-block .m-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .master-block .m-dur { opacity: 0.85; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+
+  .transition-node {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.15s;
+  }
+  .transition-node:hover { background: var(--primary); color: #fff; transform: scale(1.12); }
+
+  /* סרגל ניגון (Transport) */
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .clock-and-vol {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .digital-clock {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--cyan);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* פאנל צד: רשימת שירים וקטעים */
+  .playlist-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .playlist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-left: 2px;
+  }
+
+  .track-item {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .track-item:hover { border-color: var(--border-strong); }
+  .track-item.active {
+    border-color: var(--primary);
+    background: linear-gradient(90deg, rgba(43, 127, 255, 0.12), var(--surface-2));
+  }
+
+  .track-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  .track-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .track-item-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .playlist-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* פאנל כיוון מדויק ועמעום */
+  .precision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .control-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .control-label {
+    font-size: 0.8rem;
+    font-weight: 700;
     color: var(--text-muted);
     display: flex;
     justify-content: space-between;
-    padding: 0 4px;
   }
 
-  /* כפתורי שליטה */
-  .transport-deck {
+  .nudge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .time-input {
+    width: 86px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 5px 6px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* פאנל מעברים וייצוא */
+  .bottom-panels {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 14px;
+  }
+  @media (max-width: 1040px) {
+    .bottom-panels { grid-template-columns: 1fr; }
+  }
+
+  select, input[type="number"] {
+    background: var(--surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .export-flex {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-top: 16px;
   }
 
-  .btn-cluster {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  button {
-    border: none;
-    border-radius: 999px;
-    padding: 10px 18px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.18s ease;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, #2b7fff, #1d63dc);
-    color: #ffffff;
-    box-shadow: 0 6px 20px var(--accent-glow);
-  }
-  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-
-  .btn-surface {
-    background: var(--surface-2);
-    color: var(--text-main);
-    border: 1px solid var(--border-subtle);
-  }
-  .btn-surface:hover { background: var(--surface-3); border-color: rgba(255,255,255,0.18); }
-
-  .btn-xs {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-    background: var(--surface-3);
-    color: var(--text-main);
-    border: 1px solid var(--border-subtle);
-  }
-  .btn-xs:hover { background: #273247; }
-
-  .segmented-control {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--surface-2);
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid var(--border-subtle);
-    gap: 4px;
-  }
-
-  .seg-btn {
-    background: transparent;
-    color: var(--text-muted);
-    justify-content: center;
-    padding: 8px 16px;
-    font-size: 0.84rem;
-  }
-
-  .seg-btn.active {
-    background: var(--accent-blue);
-    color: #fff;
-    box-shadow: 0 4px 12px var(--accent-glow);
-  }
-
-  .seg-btn.active.danger-mode {
-    background: var(--crimson);
-    box-shadow: 0 4px 14px rgba(255, 59, 92, 0.35);
-  }
-
-  /* רשימת קטעים */
-  .section-title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-  }
-
-  .section-title-row h3 {
-    margin: 0;
-    font-size: 1.02rem;
-    font-weight: 700;
-  }
-
-  .clips-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .clip-card {
-    display: grid;
-    grid-template-columns: auto 1fr 1fr auto auto;
-    align-items: center;
-    gap: 14px;
-    background: var(--surface-2);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--squircle-md);
-    padding: 12px 16px;
-    transition: all 0.2s ease;
-  }
-
-  .clip-card.active-clip {
-    border-color: var(--accent-blue);
-    background: linear-gradient(90deg, rgba(43, 127, 255, 0.08), var(--surface-2));
-  }
-
-  .clip-badge {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    min-width: 82px;
-  }
-
-  .swatch {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-  }
-
-  .precision-field {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .precision-field span {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    min-width: 40px;
-  }
-
-  .stepper {
-    display: flex;
-    align-items: center;
-    background: #090c12;
-    border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 3px 5px;
-  }
-
-  .stepper input {
-    width: 84px;
-    background: transparent;
-    border: none;
-    color: #fff;
-    text-align: center;
-    font-size: 0.92rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    outline: none;
-  }
-
-  .step-btn {
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border-radius: 50%;
-    background: var(--surface-2);
-    color: var(--text-main);
-    justify-content: center;
-    font-size: 0.95rem;
-  }
-  .step-btn:hover { background: var(--accent-blue); color: #fff; }
-
-  .duration-pill {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--accent-cyan);
-    font-variant-numeric: tabular-nums;
-    min-width: 72px;
-    text-align: left;
-  }
-
-  /* סרגל שמירה תחתון */
-  .footer-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .export-settings {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-
-  .export-settings label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    color: var(--text-main);
-  }
-
-  select {
-    background: var(--surface-2);
-    color: var(--text-main);
-    border: 1px solid var(--border-subtle);
-    padding: 9px 14px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    outline: none;
-    cursor: pointer;
-  }
-
-  .btn-save {
-    background: linear-gradient(135deg, #00d68f, #00a870);
-    color: #032619;
-    padding: 12px 26px;
-    font-size: 0.96rem;
-    font-weight: 800;
-    box-shadow: 0 8px 24px rgba(0, 214, 143, 0.28);
-  }
-  .btn-save:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-  .toast-msg {
+  .toast {
     position: fixed;
-    bottom: 24px;
+    bottom: 22px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: #101827;
-    border: 1px solid rgba(0, 214, 143, 0.5);
+    background: #0f172a;
     color: #fff;
-    padding: 12px 24px;
+    border: 1px solid var(--emerald);
+    padding: 11px 22px;
     border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.92rem;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s ease;
+    transition: 0.28s;
     z-index: 999;
   }
-  .toast-msg.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @media (max-width: 780px) {
-    .clip-card { grid-template-columns: 1fr 1fr; }
-    .clip-badge { grid-column: 1 / -1; }
-    .welcome-greeting { font-size: 1.25rem; }
-    .welcome-slogan { font-size: 0.98rem; }
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
-<div class="studio-shell">
-  <!-- באנר פתיחה מוגדל עם אנימציית תנועה -->
+<div class="app-container">
+  <!-- באנר פתיחה אישי עם אנימציה -->
   <div class="hero-welcome-banner" id="welcomeBanner">
     <div class="welcome-left">
       <div class="eq-visualizer">
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
-        <div class="eq-bar"></div>
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
       </div>
-      <div class="welcome-texts">
+      <div>
         <div class="welcome-greeting">ברוך הבא מאיר בנג'י</div>
         <div class="welcome-slogan">✂️ זהו, אני החלטתי, אני חותך בבשר החי</div>
       </div>
@@ -683,366 +686,650 @@
     <button class="banner-close" title="סגור הודעה" onclick="dismissBanner()">✕</button>
   </div>
 
-  <!-- כותרת -->
-  <header class="studio-header">
-    <div class="brand-lockup">
-      <div class="studio-badge">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="6" cy="6" r="3"></circle>
-          <circle cx="6" cy="18" r="3"></circle>
-          <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-          <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-          <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-        </svg>
-      </div>
-      <div class="brand-titles">
-        <h1>Audio Cut Studio</h1>
-        <span>חיתוך ועריכת שירים ברמת דיוק של מאית השנייה</span>
+  <!-- סרגל עליון + כפתור מצב חשוך / רגיל -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🎵</div>
+      <div>
+        <h1>אולפן חיתוך וחיבור שירים Pro</h1>
+        <span>עריכה מרובת שירים, בדיקת מעברים, חיתוך ומיזוג 100% אופליין</span>
       </div>
     </div>
 
-    <div class="status-pill">
-      <span>שמירה ישירה:</span>
-      <b>תיקיית הורדות (Downloads)</b>
+    <div class="topbar-stats">
+      <div class="stat-pill">קטעים ברשימה: <b id="statCount">0</b></div>
+      <div class="stat-pill">אורך סופי משוער: <b id="statTotalDur">00:00.00</b></div>
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ מצב רגיל</button>
     </div>
   </header>
 
-  <!-- מסך בחירת קובץ -->
-  <section class="drop-hero" id="dropHero">
-    <div class="hero-icon-ring">🎵</div>
-    <h2>בחר שיר או גרור קובץ אודיו לכאן</h2>
-    <p>MP3 • WAV • M4A • OGG • FLAC — עובד 100% אופליין ושומר ישירות לתיקיית ההורדות</p>
-    <input type="file" id="fileInput" accept="audio/*" hidden>
-  </section>
-
-  <!-- סביבת העבודה -->
-  <main id="studioWorkspace">
-    <section class="panel">
-      <div class="deck-top">
-        <div class="file-chip">
-          <span class="name" id="fileName">track.mp3</span>
-          <button class="btn-xs" onclick="resetTrack()">החלף שיר</button>
+  <!-- סביבת עבודה מרכזית -->
+  <div class="studio-grid">
+    <!-- צד ימין: עורך גל קול, ציר זמן משולב ובקרת ניגון -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>עורך גל קול וזום מדויק</span>
+          <span id="activeTrackLabel" style="color:var(--text-muted); font-weight:600; font-size:0.84rem;">— לא נבחר שיר</span>
         </div>
 
-        <div class="live-clock">
-          <span class="cur" id="livePlayheadClock">00:00.00</span>
-          <span class="sep">/</span>
-          <span class="tot" id="totalDurClock">00:00.00</span>
-        </div>
-
-        <div class="zoom-pill">
-          <span style="font-size:0.8rem; color:var(--text-muted); padding:0 4px;">זום</span>
-          <button class="step-btn" onclick="changeZoom(-1)">−</button>
-          <span id="zoomVal" style="font-size:0.82rem; font-weight:700; min-width:30px; text-align:center;">1x</span>
-          <button class="step-btn" onclick="changeZoom(1)">+</button>
+        <div class="zoom-bar">
+          <button class="btn-soft btn-sm" onclick="focusOnSelection()">🎯 התמקד בחיתוך</button>
+          <button class="btn-soft btn-sm" onclick="setZoom(1)">הצג הכל</button>
+          <span class="zoom-badge" id="zoomBadge">1.0x</span>
+          <button class="btn-soft btn-sm" onclick="stepZoom(0.5)">🔍 +</button>
+          <input type="range" id="zoomSlider" min="1" max="15" step="0.5" value="1" oninput="setZoom(parseFloat(this.value))" style="width:90px;">
+          <button class="btn-soft btn-sm" onclick="stepZoom(-0.5)">🔍 −</button>
         </div>
       </div>
 
-      <div class="wave-viewport" id="waveViewport">
+      <!-- מפת שיר מלאה לניווט מהיר -->
+      <div class="minimap-box" id="minimapBox" title="מפת שיר מלאה — לחץ לקפיצה מהירה">
+        <canvas id="minimapCanvas"></canvas>
+      </div>
+
+      <!-- גל קול ראשי -->
+      <div class="wave-scroll" id="waveScroll">
         <div class="wave-stage" id="waveStage">
           <canvas id="waveCanvas"></canvas>
+          <div class="empty-wave-overlay" id="emptyOverlay" onclick="document.getElementById('fileInput').click()">
+            <div style="font-size:2rem;">📂</div>
+            <div><b>גרור לכאן קובצי שירים (MP3, WAV, M4A, FLAC...)</b> או לחץ להוספת שירים</div>
+            <div style="font-size:0.8rem;">ניתן לטעון כמה שירים יחד, לחתוך, לפצל ולחבר לרצועה אחת</div>
+          </div>
         </div>
       </div>
-      <div class="scrub-hint">
-        <span>💡 תפוס והזז את הקו הלבן הדק לכל נקודה בשיר גם תוך כדי ניגון</span>
-        <span>גרירת הקצוות הצבעוניים קובעת את גבולות החיתוך</span>
-      </div>
 
-      <div class="transport-deck">
-        <div class="btn-cluster">
-          <button class="btn-primary" id="playClipBtn" onclick="togglePlaySelectedClip()">▶ נגן קטע נבחר בלבד</button>
-          <button class="btn-surface" id="playFullBtn" onclick="togglePlayFullSong()">▶ נגן שיר מלא</button>
-          <button class="btn-surface" onclick="addClip()">+ הוסף קטע חיתוך</button>
+      <!-- ציר זמן משולב (כל השירים והחיבורים) -->
+      <div class="master-section">
+        <div class="master-header">
+          <span><b>ציר זמן משולב</b> (כל השירים והחיבורים — לחץ על 🎧 בכל חיבור לשמיעת מעבר מדויק)</span>
+          <button class="btn-soft btn-sm" onclick="testNextTransition()">🎧 בדוק מעבר לשיר הבא</button>
         </div>
-
-        <div class="segmented-control">
-          <button class="seg-btn active" id="modeKeepBtn" onclick="setMode('keep')">שמור המסומנים</button>
-          <button class="seg-btn" id="modeRemoveBtn" onclick="setMode('remove')">מחק המסומנים וחבר</button>
+        <div class="master-track" id="masterTrack">
+          <span style="color:var(--text-muted); font-size:0.82rem; margin:auto;">כאן יופיעו כל השירים והקטעים מחוברים זה אחר זה עם כפתורי בדיקת מעבר</span>
         </div>
       </div>
-    </section>
 
-    <!-- כרטיס ניהול קטעים -->
-    <section class="panel">
-      <div class="section-title-row">
-        <h3 id="clipsHeading">קטעים נבחרים (1)</h3>
-        <span style="font-size:0.8rem; color:var(--text-muted);">דיוק: דקות:שניות.מאיות</span>
+      <!-- סרגל ניגון -->
+      <div class="transport-row">
+        <div class="btn-zoom" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button class="btn-amber" id="playClipBtn" onclick="togglePlayClip()">▶ נגן קטע נבחר</button>
+          <button class="btn-primary" id="playAllBtn" onclick="togglePlayAllSequence()">⏩ נגן הכל ברצף</button>
+          <button class="btn-soft" onclick="pausePlayback()">⏸ השהה במקום</button>
+          <button class="btn-soft btn-sm" onclick="skipSeconds(-5)">⏪ -5</button>
+          <button class="btn-soft btn-sm" onclick="skipSeconds(5)">+5 ⏩</button>
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="loopCheck" style="accent-color:var(--primary);"> חזרה בלופ
+          </label>
+        </div>
+
+        <div class="clock-and-vol">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:0.9rem;">🔊</span>
+            <input type="range" id="masterVol" min="0" max="1.5" step="0.05" value="1" oninput="updateMasterVolume(this.value)" style="width:75px;">
+          </div>
+          <div class="digital-clock" id="liveClock">00:00.00</div>
+        </div>
       </div>
-      <div class="clips-stack" id="clipsStack"></div>
-    </section>
+    </div>
 
-    <!-- סרגל ייצוא -->
-    <section class="panel footer-bar">
-      <div class="export-settings">
-        <label>
-          <input type="checkbox" id="antiClickFade" checked style="accent-color:#2b7fff; width:16px; height:16px;">
-          החלקת מעברים (מניעת קליקים בחיתוך)
-        </label>
-
-        <select id="exportModeSelect">
-          <option value="merged">שמור הכל כקובץ אחד מחובר</option>
-          <option value="separate">שמור כל קטע כקובץ נפרד</option>
-        </select>
+    <!-- צד שמאל: רשימת השירים והקטעים לחיבור -->
+    <aside class="card playlist-panel">
+      <div class="card-header" style="margin-bottom:4px;">
+        <div class="card-title">רשימת השירים והקטעים (לפי סדר)</div>
       </div>
 
-      <button class="btn-save" onclick="exportFinalAudio()">💾 שמור לתיקיית ההורדות (WAV)</button>
-    </section>
-  </main>
+      <button class="btn-primary" style="width:100%; padding:11px;" onclick="document.getElementById('fileInput').click()">
+        ➕ הוסף שירים מהמחשב
+      </button>
+      <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+
+      <div class="playlist-items" id="playlistContainer"></div>
+
+      <div class="playlist-actions-grid">
+        <button class="btn-soft btn-sm" onclick="moveItem(-1)">▲ למעלה</button>
+        <button class="btn-soft btn-sm" onclick="moveItem(1)">▼ למטה</button>
+        <button class="btn-soft btn-sm" onclick="duplicateSelected()">📋 שכפל קטע</button>
+        <button class="btn-soft btn-sm" onclick="splitAtPlayhead()">✂️ פצל בנקודת הסמן</button>
+        <button class="btn-danger btn-sm" onclick="removeSelected()">🗑️ הסר קטע</button>
+        <button class="btn-soft btn-sm" onclick="clearAllItems()">נקה הכל</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- חלק תחתון: כיוון מדויק + מעברים וייצוא -->
+  <div class="bottom-panels">
+    <!-- כיוון מדויק להתחלה, סוף, עמעום ועוצמה -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">כיוון מדויק לקטע הנבחר (התחלה, סוף, עמעום ועוצמה)</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:0.86rem; font-weight:800; color:var(--amber);">אורך חיתוך: <span id="clipCutDur">00:00.00</span></span>
+          <button class="btn-soft btn-sm" onclick="resetClipBounds()">אפס חיתוך לשיר המלא</button>
+        </div>
+      </div>
+
+      <div class="precision-grid">
+        <!-- התחלה -->
+        <div class="control-group">
+          <div class="control-label"><span>נקודת התחלה</span><span>דיוק 0.01 שנ׳</span></div>
+          <div class="nudge-row">
+            <button class="btn-soft btn-sm" onclick="nudgeBound('start', -1)">-1</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('start', -0.1)">-0.1</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('start', -0.01)">-0.01</button>
+            <input type="text" class="time-input" id="startInput" value="00:00.00" onchange="manualTimeChange('start', this.value)">
+            <button class="btn-soft btn-sm" onclick="nudgeBound('start', 0.01)">+0.01</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('start', 0.1)">+0.1</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('start', 1)">+1</button>
+            <button class="btn-primary btn-sm" onclick="setBoundToCursor('start')">קבע בסמן</button>
+          </div>
+        </div>
+
+        <!-- סוף -->
+        <div class="control-group">
+          <div class="control-label"><span>נקודת סיום</span><span>דיוק 0.01 שנ׳</span></div>
+          <div class="nudge-row">
+            <button class="btn-soft btn-sm" onclick="nudgeBound('end', -1)">-1</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('end', -0.1)">-0.1</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('end', -0.01)">-0.01</button>
+            <input type="text" class="time-input" id="endInput" value="00:00.00" onchange="manualTimeChange('end', this.value)">
+            <button class="btn-soft btn-sm" onclick="nudgeBound('end', 0.01)">+0.01</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('end', 0.1)">+0.1</button>
+            <button class="btn-soft btn-sm" onclick="nudgeBound('end', 1)">+1</button>
+            <button class="btn-primary btn-sm" onclick="setBoundToCursor('end')">קבע בסמן</button>
+          </div>
+        </div>
+
+        <!-- עמעום ועוצמה -->
+        <div class="control-group" style="grid-column: 1 / -1;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+            <div>
+              <div class="control-label"><span>כניסה הדרגתית (Fade In)</span><b id="fadeInLabel">0.00 שנ׳</b></div>
+              <input type="range" id="fadeInRange" min="0" max="8" step="0.1" value="0" style="width:100%;" oninput="updateClipEffect('fadeIn', parseFloat(this.value))">
+            </div>
+            <div>
+              <div class="control-label"><span>יציאה הדרגתית (Fade Out)</span><b id="fadeOutLabel">0.00 שנ׳</b></div>
+              <input type="range" id="fadeOutRange" min="0" max="8" step="0.1" value="0" style="width:100%;" oninput="updateClipEffect('fadeOut', parseFloat(this.value))">
+            </div>
+            <div>
+              <div class="control-label"><span>עוצמת שמע לקטע (Gain)</span><b id="gainLabel">100%</b></div>
+              <input type="range" id="gainRange" min="0.1" max="2.0" step="0.05" value="1" style="width:100%;" oninput="updateClipEffect('gain', parseFloat(this.value))">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- סרגל שמירה וסגירה -->
+      <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);" class="export-flex">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">מה לייצא:</span>
+          <select id="exportScope">
+            <option value="merged">חבר את כל הקטעים ברשימה לקובץ אחד</option>
+            <option value="single">שמור רק את הקטע הנבחר כעת</option>
+            <option value="separate">שמור כל קטע כקובץ נפרד</option>
+          </select>
+
+          <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">איכות:</span>
+          <select id="exportQuality">
+            <option value="wav16">WAV Studio (איכות אולפן מקסימלית ללא דחיסה)</option>
+            <option value="wavMono">WAV חסכוני (Mono 44.1kHz)</option>
+          </select>
+        </div>
+
+        <button class="btn-emerald" onclick="exportAudioFiles()">💾 שמור וסגור לתיקיית ההורדות</button>
+      </div>
+    </div>
+
+    <!-- פאנל מעבר וחיבור בין הקטעים -->
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <div class="card-header">
+          <div class="card-title">מעבר וחיבור בין הקטעים</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <div class="control-label" style="margin-bottom:5px;"><span>סוג מעבר בין שירים:</span></div>
+            <select id="transitionType" style="width:100%;" onchange="renderMasterTimeline()">
+              <option value="cut">חיבור רציף מיד (ללא הפסקה)</option>
+              <option value="crossfade">מיזוג הדרגתי חופף (Crossfade)</option>
+              <option value="gap">השהיה / שקט בין קטעים</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="control-label" style="margin-bottom:5px;">
+              <span>אורך מעבר / הפסקה (שניות):</span>
+              <b id="transDurLabel">2.00 שנ׳</b>
+            </div>
+            <input type="range" id="transitionDur" min="0.2" max="8" step="0.1" value="2" style="width:100%;" oninput="document.getElementById('transDurLabel').textContent = parseFloat(this.value).toFixed(2) + ' שנ׳'; renderMasterTimeline();">
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px; font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
+        💡 <b>טיפ מקצועי:</b> לחץ על כפתור האוזניות <b>🎧</b> בציר הזמן המשולב שבין שני קטעים כדי להאזין מיד למעבר ביניהם ולוודא שהקצב יושב בול.
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="toast-msg" id="toastMsg">✅ הקובץ נשמר בהצלחה בתיקיית ההורדות!</div>
+<div class="toast" id="toast">✅ נשמר בהצלחה בתיקיית ההורדות!</div>
 
 <script>
-  const CLIP_PALETTE = ['#2b7fff', '#00d68f', '#f59e0b', '#ec4899', '#00d2ff', '#a855f7'];
+  const PALETTE = ['#2b7fff', '#00d68f', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#f97316'];
 
   let audioCtx = null;
-  let audioBuffer = null;
-  let peaks = [];
-  let baseFileName = 'audio_cut';
+  let masterGainNode = null;
 
-  let clips = [];
-  let selectedClipId = null;
-  let cutMode = 'keep';
+  // מערך הקטעים/שירים ברשימה:
+  // { id, title, buffer, peaks, duration, start, end, fadeIn, fadeOut, gain, color }
+  let items = [];
+  let selectedId = null;
+
+  // מצב ניגון
+  let isPlaying = false;
+  let playMode = 'clip'; // 'clip' | 'sequence'
+  let cursorTime = 0; // מיקום הסמן בשיר הנבחר (בשניות)
   let zoom = 1;
 
-  // מצב ניגון מדויק
-  let isPlaying = false;
-  let playScope = 'clip'; // 'clip' | 'full'
-  let currentCursorTime = 0;
-  let playbackAnchorCtxTime = 0;
-  let playbackAnchorAudioTime = 0;
-  let activeClipLimitEnd = null;
-  let activeSource = null;
+  let activeNodes = [];
+  let playStartCtxTime = 0;
+  let playStartAudioTime = 0;
+  let playLimitEnd = 0;
+  let seqSchedule = [];
   let rafId = null;
+  let dragTarget = null; // 'playhead' | 'start' | 'end'
 
-  let activeDrag = null;
-
-  const dropHero = document.getElementById('dropHero');
-  const fileInput = document.getElementById('fileInput');
-  const studioWorkspace = document.getElementById('studioWorkspace');
-  const waveStage = document.getElementById('waveStage');
-  const canvas = document.getElementById('waveCanvas');
-  const ctx = canvas.getContext('2d');
+  // החלפת מצב חשוך / בהיר
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️ מצב רגיל' : '🌙 מצב חשוך';
+    drawAllCanvases();
+  }
 
   function dismissBanner() {
-    const banner = document.getElementById('welcomeBanner');
-    banner.style.transition = 'all 0.28s ease';
-    banner.style.opacity = '0';
-    banner.style.transform = 'translateY(-14px) scale(0.97)';
-    setTimeout(() => { banner.style.display = 'none'; }, 270);
+    const b = document.getElementById('welcomeBanner');
+    b.style.transition = '0.25s ease';
+    b.style.opacity = '0';
+    b.style.transform = 'translateY(-12px)';
+    setTimeout(() => b.style.display = 'none', 250);
   }
 
-  function showToast(text) {
-    const t = document.getElementById('toastMsg');
-    t.textContent = text;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3500);
+    setTimeout(() => t.classList.remove('show'), 3400);
   }
 
-  dropHero.onclick = () => fileInput.click();
-  dropHero.ondragover = e => { e.preventDefault(); dropHero.classList.add('dragover'); };
-  dropHero.ondragleave = () => dropHero.classList.remove('dragover');
-  dropHero.ondrop = e => {
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGainNode = audioCtx.createGain();
+      masterGainNode.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function updateMasterVolume(val) {
+    if (masterGainNode) masterGainNode.gain.value = parseFloat(val);
+  }
+
+  // גרירה והעלאת קבצים
+  const waveScroll = document.getElementById('waveScroll');
+  waveScroll.ondragover = e => { e.preventDefault(); };
+  waveScroll.ondrop = e => {
     e.preventDefault();
-    dropHero.classList.remove('dragover');
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) loadAudioFile(e.dataTransfer.files[0]);
-  };
-  fileInput.onchange = e => {
-    if (e.target.files && e.target.files[0]) loadAudioFile(e.target.files[0]);
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleFilesUpload(e.dataTransfer.files);
+    }
   };
 
-  async function loadAudioFile(file) {
-    pauseAudio(true);
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  document.getElementById('fileInput').onchange = e => {
+    if (e.target.files && e.target.files.length) {
+      handleFilesUpload(e.target.files);
+      e.target.value = '';
+    }
+  };
 
-    baseFileName = file.name.replace(/\.[^/.]+$/, '');
-    document.getElementById('fileName').textContent = file.name;
-
-    const arrayBuf = await file.arrayBuffer();
-    audioBuffer = await audioCtx.decodeAudioData(arrayBuf);
-
-    currentCursorTime = 0;
-    zoom = 1;
-    document.getElementById('zoomVal').textContent = '1x';
-    waveStage.style.width = '100%';
-    document.getElementById('totalDurClock').textContent = formatTime(audioBuffer.duration);
-    updateClockDisplay();
-
-    const dur = audioBuffer.duration;
-    clips = [{
-      id: Date.now(),
-      start: round2(dur * 0.1),
-      end: round2(Math.min(dur, dur * 0.45)),
-      color: CLIP_PALETTE[0]
-    }];
-    selectedClipId = clips[0].id;
-
-    extractPeaks();
-    dropHero.style.display = 'none';
-    studioWorkspace.style.display = 'flex';
-    renderEverything();
-  }
-
-  function resetTrack() {
-    pauseAudio(true);
-    studioWorkspace.style.display = 'none';
-    dropHero.style.display = 'block';
-    fileInput.value = '';
-  }
-
-  function extractPeaks() {
-    const channel = audioBuffer.getChannelData(0);
-    const barCount = 1400;
-    const block = Math.max(1, Math.floor(channel.length / barCount));
-    peaks = [];
-    for (let i = 0; i < barCount; i++) {
-      let peak = 0;
-      const base = i * block;
-      for (let j = 0; j < block && base + j < channel.length; j++) {
-        const val = Math.abs(channel[base + j]);
-        if (val > peak) peak = val;
+  async function handleFilesUpload(fileList) {
+    ensureAudioCtx();
+    for (const file of fileList) {
+      try {
+        const arr = await file.arrayBuffer();
+        const buf = await audioCtx.decodeAudioData(arr);
+        const peaks = computePeaks(buf, 1400);
+        const item = {
+          id: Date.now() + Math.random(),
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          buffer: buf,
+          peaks: peaks,
+          duration: buf.duration,
+          start: 0,
+          end: round2(buf.duration),
+          fadeIn: 0,
+          fadeOut: 0,
+          gain: 1,
+          color: PALETTE[items.length % PALETTE.length]
+        };
+        items.push(item);
+        if (!selectedId) selectedId = item.id;
+      } catch (err) {
+        showToast('⚠️ שגיאה בטעינת אחד הקבצים');
       }
-      peaks.push(peak);
+    }
+    if (items.length > 0) {
+      document.getElementById('emptyOverlay').style.display = 'none';
+      if (!getSelectedItem()) selectedId = items[0].id;
+      selectItem(selectedId);
     }
   }
 
-  function changeZoom(delta) {
-    if (!audioBuffer) return;
-    zoom = Math.max(1, Math.min(14, zoom + delta));
-    document.getElementById('zoomVal').textContent = zoom + 'x';
-    waveStage.style.width = (zoom * 100) + '%';
-    drawWaveform();
+  function computePeaks(buffer, count) {
+    const ch = buffer.getChannelData(0);
+    const step = Math.max(1, Math.floor(ch.length / count));
+    const res = [];
+    for (let i = 0; i < count; i++) {
+      let max = 0;
+      const base = i * step;
+      for (let j = 0; j < step && base + j < ch.length; j++) {
+        const v = Math.abs(ch[base + j]);
+        if (v > max) max = v;
+      }
+      res.push(max);
+    }
+    return res;
   }
 
-  function setMode(newMode) {
-    cutMode = newMode;
-    document.getElementById('modeKeepBtn').classList.toggle('active', cutMode === 'keep');
-    const rem = document.getElementById('modeRemoveBtn');
-    rem.classList.toggle('active', cutMode === 'remove');
-    rem.classList.toggle('danger-mode', cutMode === 'remove');
-
-    const sel = document.getElementById('exportModeSelect');
-    sel.disabled = (cutMode === 'remove');
-    if (cutMode === 'remove') sel.value = 'merged';
-
-    renderEverything();
+  function getSelectedItem() {
+    return items.find(x => x.id === selectedId) || null;
   }
 
-  function addClip() {
-    if (!audioBuffer) return;
-    const dur = audioBuffer.duration;
-    const refTime = currentCursorTime > 0 && currentCursorTime < dur - 0.5
-      ? currentCursorTime
-      : (clips[clips.length - 1] ? Math.min(dur - 0.5, clips[clips.length - 1].end + 0.4) : 0);
-
-    const endT = Math.min(dur, refTime + Math.min(6, dur * 0.15));
-    const newClip = {
-      id: Date.now() + Math.random(),
-      start: round2(refTime),
-      end: round2(Math.max(refTime + 0.2, endT)),
-      color: CLIP_PALETTE[clips.length % CLIP_PALETTE.length]
-    };
-    clips.push(newClip);
-    selectedClipId = newClip.id;
-    renderEverything();
-  }
-
-  function deleteClip(id) {
-    if (clips.length <= 1) return;
-    clips = clips.filter(c => c.id !== id);
-    if (selectedClipId === id) selectedClipId = clips[0].id;
-    renderEverything();
-  }
-
-  function nudgeTime(id, edge, delta) {
-    const clip = clips.find(c => c.id === id);
-    if (!clip || !audioBuffer) return;
-    selectedClipId = id;
-    if (edge === 'start') {
-      clip.start = round2(Math.max(0, Math.min(clip.start + delta, clip.end - 0.01)));
+  function selectItem(id) {
+    pausePlayback();
+    selectedId = id;
+    const item = getSelectedItem();
+    if (item) {
+      cursorTime = item.start;
+      document.getElementById('activeTrackLabel').textContent = `— ${item.title} (${formatTime(item.duration)})`;
+      document.getElementById('startInput').value = formatTime(item.start);
+      document.getElementById('endInput').value = formatTime(item.end);
+      document.getElementById('fadeInRange').value = item.fadeIn;
+      document.getElementById('fadeInLabel').textContent = item.fadeIn.toFixed(2) + ' שנ׳';
+      document.getElementById('fadeOutRange').value = item.fadeOut;
+      document.getElementById('fadeOutLabel').textContent = item.fadeOut.toFixed(2) + ' שנ׳';
+      document.getElementById('gainRange').value = item.gain;
+      document.getElementById('gainLabel').textContent = Math.round(item.gain * 100) + '%';
     } else {
-      clip.end = round2(Math.min(audioBuffer.duration, Math.max(clip.end + delta, clip.start + 0.01)));
+      document.getElementById('activeTrackLabel').textContent = '— לא נבחר שיר';
     }
-    renderEverything();
+    refreshAllUI();
   }
 
-  function onTimeTyped(id, edge, strVal) {
-    const clip = clips.find(c => c.id === id);
-    if (!clip || !audioBuffer) return;
-    const sec = parseTime(strVal);
-    if (isNaN(sec)) { renderClips(); return; }
-    if (edge === 'start') {
-      clip.start = round2(Math.max(0, Math.min(sec, clip.end - 0.01)));
-    } else {
-      clip.end = round2(Math.min(audioBuffer.duration, Math.max(sec, clip.start + 0.01)));
+  function refreshAllUI() {
+    renderPlaylist();
+    renderMasterTimeline();
+    updateStats();
+    drawAllCanvases();
+  }
+
+  function updateStats() {
+    document.getElementById('statCount').textContent = items.length;
+    const transType = document.getElementById('transitionType').value;
+    const transDur = parseFloat(document.getElementById('transitionDur').value);
+
+    let total = 0;
+    items.forEach((it, idx) => {
+      const len = Math.max(0, it.end - it.start);
+      total += len;
+      if (idx > 0) {
+        if (transType === 'crossfade') total -= Math.min(transDur, len * 0.4);
+        if (transType === 'gap') total += transDur;
+      }
+    });
+    document.getElementById('statTotalDur').textContent = formatTime(Math.max(0, total));
+
+    const sel = getSelectedItem();
+    document.getElementById('clipCutDur').textContent = sel ? formatTime(sel.end - sel.start) : '00:00.00';
+    document.getElementById('liveClock').textContent = formatTime(cursorTime);
+  }
+
+  // רשימת השירים בצד
+  function renderPlaylist() {
+    const box = document.getElementById('playlistContainer');
+    box.innerHTML = '';
+    if (!items.length) {
+      box.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.84rem; padding:24px 8px;">אין קטעים ברשימה</div>';
+      return;
     }
-    renderEverything();
-  }
 
-  function renderEverything() {
-    renderClips();
-    drawWaveform();
-    updateClockDisplay();
-  }
-
-  function renderClips() {
-    const stack = document.getElementById('clipsStack');
-    const heading = document.getElementById('clipsHeading');
-    heading.textContent = cutMode === 'keep'
-      ? `קטעים שנבחרו לשמירה (${clips.length})`
-      : `קטעים שיוסרו מהשיר (${clips.length})`;
-
-    stack.innerHTML = '';
-    clips.forEach((clip, i) => {
-      const card = document.createElement('div');
-      card.className = 'clip-card' + (clip.id === selectedClipId ? ' active-clip' : '');
-      card.onclick = e => {
-        if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
-          selectedClipId = clip.id;
-          renderEverything();
-        }
-      };
-
-      const len = round2(clip.end - clip.start);
-      const dotColor = cutMode === 'remove' ? '#ff3b5c' : clip.color;
-
-      card.innerHTML = `
-        <div class="clip-badge">
-          <span class="swatch" style="background:${dotColor}; box-shadow: 0 0 8px ${dotColor};"></span>
-          <span>קטע ${i + 1}</span>
-        </div>
-
-        <div class="precision-field">
-          <span>התחלה</span>
-          <div class="stepper">
-            <button class="step-btn" title="-0.01 שנ׳" onclick="nudgeTime(${clip.id}, 'start', -0.01)">−</button>
-            <input type="text" value="${formatTime(clip.start)}" onchange="onTimeTyped(${clip.id}, 'start', this.value)">
-            <button class="step-btn" title="+0.01 שנ׳" onclick="nudgeTime(${clip.id}, 'start', 0.01)">+</button>
+    items.forEach((it, idx) => {
+      const el = document.createElement('div');
+      el.className = 'track-item' + (it.id === selectedId ? ' active' : '');
+      el.onclick = () => selectItem(it.id);
+      const cutLen = round2(it.end - it.start);
+      el.innerHTML = `
+        <div class="track-item-top">
+          <div style="display:flex; align-items:center; gap:8px; overflow:hidden;">
+            <span class="track-dot" style="background:${it.color}"></span>
+            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${idx + 1}. ${it.title}</span>
           </div>
+          <span style="color:var(--cyan); font-size:0.78rem;">${formatTime(cutLen)}</span>
         </div>
-
-        <div class="precision-field">
-          <span>סיום</span>
-          <div class="stepper">
-            <button class="step-btn" title="-0.01 שנ׳" onclick="nudgeTime(${clip.id}, 'end', -0.01)">−</button>
-            <input type="text" value="${formatTime(clip.end)}" onchange="onTimeTyped(${clip.id}, 'end', this.value)">
-            <button class="step-btn" title="+0.01 שנ׳" onclick="nudgeTime(${clip.id}, 'end', 0.01)">+</button>
-          </div>
-        </div>
-
-        <div class="duration-pill">${len.toFixed(2)} שנ׳</div>
-
-        <div style="display:flex; gap:6px; justify-content:flex-end;">
-          <button class="btn-xs" title="נגן קטע זה בלבד" onclick="playSpecificClipOnly(${clip.id})">▶ נגן קטע</button>
-          ${clips.length > 1 ? `<button class="btn-xs" style="color:#ff3b5c;" title="הסר קטע" onclick="deleteClip(${clip.id})">✕</button>` : ''}
-        </div>
+        <div class="track-item-sub">חיתוך: ${formatTime(it.start)} ← ${formatTime(it.end)} (מקור: ${formatTime(it.duration)})</div>
       `;
-      stack.appendChild(card);
+      box.appendChild(el);
     });
   }
 
-  function drawWaveform() {
-    if (!audioBuffer) return;
+  // פעולות על הרשימה: הזזה, שכפול, פיצול בנקודת הסמן, הסרה
+  function moveItem(dir) {
+    const idx = items.findIndex(x => x.id === selectedId);
+    if (idx < 0) return;
+    const target = idx + dir;
+    if (target < 0 || target >= items.length) return;
+    const temp = items[idx];
+    items[idx] = items[target];
+    items[target] = temp;
+    refreshAllUI();
+  }
+
+  function duplicateSelected() {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    const idx = items.findIndex(x => x.id === sel.id);
+    const copy = {
+      ...sel,
+      id: Date.now() + Math.random(),
+      title: sel.title + ' (עותק)',
+      color: PALETTE[items.length % PALETTE.length]
+    };
+    items.splice(idx + 1, 0, copy);
+    selectItem(copy.id);
+    showToast('📋 הקטע שוכפל לרשימה');
+  }
+
+  function splitAtPlayhead() {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    if (cursorTime <= sel.start + 0.05 || cursorTime >= sel.end - 0.05) {
+      showToast('⚠️ הצב את הקו הלבן בתוך גבולות החיתוך כדי לפצל');
+      return;
+    }
+    const splitPoint = round2(cursorTime);
+    const idx = items.findIndex(x => x.id === sel.id);
+
+    const secondPart = {
+      ...sel,
+      id: Date.now() + Math.random(),
+      title: sel.title + ' (חלק 2)',
+      start: splitPoint,
+      end: sel.end,
+      color: PALETTE[(items.length + 1) % PALETTE.length]
+    };
+    sel.end = splitPoint;
+    items.splice(idx + 1, 0, secondPart);
+    selectItem(sel.id);
+    showToast('✂️ השיר פוצל לשני קטעים בנקודת הסמן!');
+  }
+
+  function removeSelected() {
+    if (!items.length) return;
+    pausePlayback();
+    items = items.filter(x => x.id !== selectedId);
+    if (items.length > 0) {
+      selectItem(items[0].id);
+    } else {
+      selectedId = null;
+      cursorTime = 0;
+      document.getElementById('emptyOverlay').style.display = 'flex';
+      refreshAllUI();
+    }
+  }
+
+  function clearAllItems() {
+    pausePlayback();
+    items = [];
+    selectedId = null;
+    cursorTime = 0;
+    document.getElementById('emptyOverlay').style.display = 'flex';
+    refreshAllUI();
+  }
+
+  // ציר זמן משולב + כפתורי 🎧 לבדיקת מעבר
+  function renderMasterTimeline() {
+    const track = document.getElementById('masterTrack');
+    track.innerHTML = '';
+    if (!items.length) {
+      track.innerHTML = '<span style="color:var(--text-muted); font-size:0.82rem; margin:auto;">כאן יופיעו כל השירים והקטעים מחוברים זה אחר זה עם כפתורי בדיקת מעבר</span>';
+      return;
+    }
+
+    items.forEach((it, idx) => {
+      const dur = Math.max(0.1, it.end - it.start);
+      const block = document.createElement('div');
+      block.className = 'master-block' + (it.id === selectedId ? ' selected' : '');
+      block.style.background = it.color;
+      block.style.width = Math.max(110, Math.min(280, dur * 4)) + 'px';
+      block.onclick = () => selectItem(it.id);
+      block.innerHTML = `
+        <div class="m-title">${idx + 1}. ${it.title}</div>
+        <div class="m-dur">${formatTime(dur)}</div>
+      `;
+      track.appendChild(block);
+
+      if (idx < items.length - 1) {
+        const btn = document.createElement('button');
+        btn.className = 'transition-node';
+        btn.title = 'לחץ לשמיעת המעבר המדויק בין קטע ' + (idx + 1) + ' לקטע ' + (idx + 2);
+        btn.textContent = '🎧';
+        btn.onclick = () => previewTransitionBetween(idx, idx + 1);
+        track.appendChild(btn);
+      }
+    });
+  }
+
+  // זום ומיקוד
+  function setZoom(val) {
+    zoom = Math.max(1, Math.min(15, val));
+    document.getElementById('zoomSlider').value = zoom;
+    document.getElementById('zoomBadge').textContent = zoom.toFixed(1) + 'x';
+    document.getElementById('waveStage').style.width = (zoom * 100) + '%';
+    drawAllCanvases();
+  }
+
+  function stepZoom(delta) {
+    setZoom(zoom + delta);
+  }
+
+  function focusOnSelection() {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    const ratio = (sel.end - sel.start) / sel.duration;
+    const targetZoom = Math.max(1, Math.min(15, 0.85 / Math.max(0.05, ratio)));
+    setZoom(targetZoom);
+    const stage = document.getElementById('waveStage');
+    const scrollPos = (sel.start / sel.duration) * stage.scrollWidth - 40;
+    waveScroll.scrollLeft = Math.max(0, scrollPos);
+  }
+
+  // כיוון גבולות החיתוך ואפקטים
+  function nudgeBound(edge, delta) {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    if (edge === 'start') {
+      sel.start = round2(Math.max(0, Math.min(sel.start + delta, sel.end - 0.05)));
+    } else {
+      sel.end = round2(Math.min(sel.duration, Math.max(sel.end + delta, sel.start + 0.05)));
+    }
+    syncInputsAndUI();
+  }
+
+  function manualTimeChange(edge, str) {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    const sec = parseTime(str);
+    if (isNaN(sec)) { syncInputsAndUI(); return; }
+    if (edge === 'start') {
+      sel.start = round2(Math.max(0, Math.min(sec, sel.end - 0.05)));
+    } else {
+      sel.end = round2(Math.min(sel.duration, Math.max(sec, sel.start + 0.05)));
+    }
+    syncInputsAndUI();
+  }
+
+  function setBoundToCursor(edge) {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    if (edge === 'start' && cursorTime < sel.end - 0.05) {
+      sel.start = round2(cursorTime);
+    } else if (edge === 'end' && cursorTime > sel.start + 0.05) {
+      sel.end = round2(cursorTime);
+    }
+    syncInputsAndUI();
+  }
+
+  function resetClipBounds() {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    sel.start = 0;
+    sel.end = round2(sel.duration);
+    syncInputsAndUI();
+  }
+
+  function updateClipEffect(prop, val) {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    sel[prop] = val;
+    if (prop === 'fadeIn') document.getElementById('fadeInLabel').textContent = val.toFixed(2) + ' שנ׳';
+    if (prop === 'fadeOut') document.getElementById('fadeOutLabel').textContent = val.toFixed(2) + ' שנ׳';
+    if (prop === 'gain') document.getElementById('gainLabel').textContent = Math.round(val * 100) + '%';
+    drawAllCanvases();
+  }
+
+  function syncInputsAndUI() {
+    const sel = getSelectedItem();
+    if (sel) {
+      document.getElementById('startInput').value = formatTime(sel.start);
+      document.getElementById('endInput').value = formatTime(sel.end);
+    }
+    refreshAllUI();
+  }
+
+  // ציור גל הקול + Minimap
+  function drawAllCanvases() {
+    drawMainWave();
+    drawMinimap();
+  }
+
+  function drawMainWave() {
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
     canvas.width = rect.width * dpr;
@@ -1051,428 +1338,538 @@
 
     const w = rect.width;
     const h = rect.height;
-    const dur = audioBuffer.duration;
-
     ctx.clearRect(0, 0, w, h);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.03)';
-    ctx.fillRect(0, 0, w, 22);
+    const sel = getSelectedItem();
+    if (!sel) return;
 
-    const barW = w / peaks.length;
-    for (let i = 0; i < peaks.length; i++) {
-      const t = (i / peaks.length) * dur;
-      const insideClip = clips.find(c => t >= c.start && t <= c.end);
-      const barH = Math.max(2, peaks[i] * (h - 36) * 0.85);
-      const y = 22 + ((h - 22) - barH) / 2;
+    const dur = sel.duration;
+    const x1 = (sel.start / dur) * w;
+    const x2 = (sel.end / dur) * w;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
-      if (insideClip) {
-        ctx.fillStyle = cutMode === 'remove' ? 'rgba(255, 59, 92, 0.55)' : insideClip.color;
+    // רקע אזור החיתוך
+    ctx.fillStyle = 'rgba(43, 127, 255, 0.16)';
+    ctx.fillRect(x1, 0, x2 - x1, h);
+
+    // גלי קול
+    const barW = w / sel.peaks.length;
+    for (let i = 0; i < sel.peaks.length; i++) {
+      const t = (i / sel.peaks.length) * dur;
+      const inBounds = t >= sel.start && t <= sel.end;
+      const barH = Math.max(2, sel.peaks[i] * (h - 24) * 0.85 * Math.min(1.3, sel.gain));
+      const y = (h - barH) / 2;
+
+      if (inBounds) {
+        ctx.fillStyle = '#f59e0b';
       } else {
-        ctx.fillStyle = cutMode === 'remove' ? '#52607a' : '#232c3d';
+        ctx.fillStyle = isDark ? '#2a3449' : '#cbd5e1';
       }
-      ctx.fillRect(i * barW, y, Math.max(1.2, barW - 0.8), barH);
+      ctx.fillRect(i * barW, y, Math.max(1.2, barW - 0.7), barH);
     }
 
-    clips.forEach((clip, idx) => {
-      const x1 = (clip.start / dur) * w;
-      const x2 = (clip.end / dur) * w;
-      const col = cutMode === 'remove' ? '#ff3b5c' : clip.color;
-      const isSelected = clip.id === selectedClipId;
+    // ידיות התחלה וסיום
+    ctx.fillStyle = '#00d68f';
+    ctx.fillRect(x1 - 1.5, 0, 3, h);
+    ctx.fillStyle = '#ff3b5c';
+    ctx.fillRect(x2 - 1.5, 0, 3, h);
 
-      ctx.fillStyle = cutMode === 'remove' ? 'rgba(255, 59, 92, 0.14)' : hexToRgba(col, isSelected ? 0.22 : 0.12);
-      ctx.fillRect(x1, 22, x2 - x1, h - 22);
-
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.roundRect ? ctx.roundRect(x1 + 2, 24, 22, 17, 5) : ctx.fillRect(x1 + 2, 24, 22, 17);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 11px sans-serif';
-      ctx.fillText(idx + 1, x1 + 9, 36);
-
-      ctx.fillStyle = col;
-      ctx.fillRect(x1 - 1.5, 22, 3, h - 22);
-      ctx.fillRect(x2 - 1.5, 22, 3, h - 22);
-    });
-
-    const px = Math.max(0, Math.min(w, (currentCursorTime / dur) * w));
-
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = '#ffffff';
+    // הקו הלבן הדק הנע (Playhead)
+    const px = Math.max(0, Math.min(w, (cursorTime / dur) * w));
+    ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
     ctx.fillRect(px - 1, 0, 2, h);
 
     ctx.beginPath();
-    ctx.arc(px, 11, 6.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
+    ctx.arc(px, 10, 6, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowBlur = 0;
   }
 
-  function getTimeFromPointer(e) {
+  function drawMinimap() {
+    const canvas = document.getElementById('minimapCanvas');
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const sel = getSelectedItem();
+    if (!sel) return;
+
+    const barW = w / sel.peaks.length;
+    for (let i = 0; i < sel.peaks.length; i++) {
+      const barH = Math.max(2, sel.peaks[i] * (h - 6));
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(i * barW, (h - barH) / 2, Math.max(1, barW), barH);
+    }
+
+    const x1 = (sel.start / sel.duration) * w;
+    const x2 = (sel.end / sel.duration) * w;
+    ctx.fillStyle = 'rgba(43, 127, 255, 0.32)';
+    ctx.fillRect(x1, 0, x2 - x1, h);
+
+    const px = (cursorTime / sel.duration) * w;
+    ctx.fillStyle = '#00d2ff';
+    ctx.fillRect(px - 1, 0, 2, h);
+  }
+
+  // אינטראקציה עם הגל וה-Minimap
+  const waveCanvas = document.getElementById('waveCanvas');
+  function pointerToSec(e, elem) {
+    const sel = getSelectedItem();
+    if (!sel) return 0;
+    const rect = elem.getBoundingClientRect();
     const clientX = (e.touches && e.touches.length) ? e.touches[0].clientX : e.clientX;
     const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    return ratio * audioBuffer.duration;
+    return ratio * sel.duration;
   }
 
-  canvas.addEventListener('pointerdown', e => {
-    if (!audioBuffer) return;
-    const t = getTimeFromPointer(e);
-    const tol = (audioBuffer.duration / zoom) * 0.022;
+  document.getElementById('minimapBox').addEventListener('pointerdown', e => {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    const t = pointerToSec(e, e.currentTarget);
+    seekCursor(t);
+  });
 
-    if (Math.abs(t - currentCursorTime) <= tol * 1.2) {
-      activeDrag = { type: 'playhead' };
-      seekToTime(t);
+  waveCanvas.addEventListener('pointerdown', e => {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    const t = pointerToSec(e, waveCanvas);
+    const tol = (sel.duration / zoom) * 0.022;
+
+    if (Math.abs(t - cursorTime) <= tol * 1.2) {
+      dragTarget = 'playhead';
+      seekCursor(t);
       return;
     }
-
-    for (const clip of clips) {
-      if (Math.abs(t - clip.start) <= tol) {
-        selectedClipId = clip.id;
-        activeDrag = { type: 'clip-start', clipId: clip.id };
-        renderEverything();
-        return;
-      }
-      if (Math.abs(t - clip.end) <= tol) {
-        selectedClipId = clip.id;
-        activeDrag = { type: 'clip-end', clipId: clip.id };
-        renderEverything();
-        return;
-      }
+    if (Math.abs(t - sel.start) <= tol) {
+      dragTarget = 'start';
+      return;
     }
-
-    activeDrag = { type: 'playhead' };
-    const hitClip = clips.find(c => t >= c.start && t <= c.end);
-    if (hitClip) selectedClipId = hitClip.id;
-    seekToTime(t);
-    renderClips();
+    if (Math.abs(t - sel.end) <= tol) {
+      dragTarget = 'end';
+      return;
+    }
+    dragTarget = 'playhead';
+    seekCursor(t);
   });
 
   window.addEventListener('pointermove', e => {
-    if (!activeDrag || !audioBuffer) return;
-    const t = getTimeFromPointer(e);
-
-    if (activeDrag.type === 'playhead') {
-      seekToTime(t);
-    } else if (activeDrag.type === 'clip-start') {
-      const clip = clips.find(c => c.id === activeDrag.clipId);
-      if (clip) {
-        clip.start = round2(Math.max(0, Math.min(t, clip.end - 0.01)));
-        renderEverything();
-      }
-    } else if (activeDrag.type === 'clip-end') {
-      const clip = clips.find(c => c.id === activeDrag.clipId);
-      if (clip) {
-        clip.end = round2(Math.min(audioBuffer.duration, Math.max(t, clip.start + 0.01)));
-        renderEverything();
-      }
+    if (!dragTarget) return;
+    const sel = getSelectedItem();
+    if (!sel) return;
+    const t = pointerToSec(e, waveCanvas);
+    if (dragTarget === 'playhead') {
+      seekCursor(t);
+    } else if (dragTarget === 'start') {
+      sel.start = round2(Math.max(0, Math.min(t, sel.end - 0.05)));
+      syncInputsAndUI();
+    } else if (dragTarget === 'end') {
+      sel.end = round2(Math.min(sel.duration, Math.max(t, sel.start + 0.05)));
+      syncInputsAndUI();
     }
   });
 
-  window.addEventListener('pointerup', () => {
-    activeDrag = null;
-  });
+  window.addEventListener('pointerup', () => dragTarget = null);
 
-  function seekToTime(targetSec) {
-    if (!audioBuffer) return;
-    currentCursorTime = Math.max(0, Math.min(audioBuffer.duration, targetSec));
-    updateClockDisplay();
-    drawWaveform();
+  function seekCursor(sec) {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    cursorTime = Math.max(0, Math.min(sel.duration, sec));
+    document.getElementById('liveClock').textContent = formatTime(cursorTime);
+    drawAllCanvases();
 
-    if (isPlaying) {
-      if (playScope === 'clip') {
-        const clip = clips.find(c => c.id === selectedClipId) || clips[0];
-        if (clip && currentCursorTime >= clip.start && currentCursorTime < clip.end - 0.01) {
-          startBoundedPlayback(currentCursorTime, clip.end, 'clip');
-        } else {
-          pauseAudio(false);
-        }
+    if (isPlaying && playMode === 'clip') {
+      if (cursorTime >= sel.start && cursorTime < sel.end - 0.01) {
+        startSingleClipPlayback(sel, cursorTime, sel.end);
       } else {
-        startBoundedPlayback(currentCursorTime, audioBuffer.duration, 'full');
+        pausePlayback();
       }
     }
   }
 
-  // =========================================================
-  // ניגון מדויק של הקטע הנבחר בלבד (ועצירה מדויקת בסוף הקטע!)
-  // =========================================================
-  function togglePlaySelectedClip() {
-    if (!audioBuffer) return;
-    if (isPlaying && playScope === 'clip') {
-      pauseAudio(false);
-      return;
-    }
-    const clip = clips.find(c => c.id === selectedClipId) || clips[0];
-    if (!clip) return;
-
-    // אם הסמן מחוץ לקטע הנבחר או בסופו, קופץ לתחילת הקטע הנבחר
-    if (currentCursorTime < clip.start || currentCursorTime >= clip.end - 0.01) {
-      currentCursorTime = clip.start;
-    }
-    startBoundedPlayback(currentCursorTime, clip.end, 'clip');
+  function skipSeconds(delta) {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    seekCursor(cursorTime + delta);
   }
 
-  function playSpecificClipOnly(id) {
-    const clip = clips.find(c => c.id === id);
-    if (!clip) return;
-    selectedClipId = clip.id;
-    currentCursorTime = clip.start;
-    renderClips();
-    startBoundedPlayback(clip.start, clip.end, 'clip');
-  }
-
-  function togglePlayFullSong() {
-    if (!audioBuffer) return;
-    if (isPlaying && playScope === 'full') {
-      pauseAudio(false);
+  // ניגון הקטע הנבחר בלבד (ועצירה מדויקת בסוף הקטע)
+  function togglePlayClip() {
+    const sel = getSelectedItem();
+    if (!sel) return;
+    if (isPlaying && playMode === 'clip') {
+      pausePlayback();
       return;
     }
-    if (currentCursorTime >= audioBuffer.duration - 0.02) {
-      currentCursorTime = 0;
+    if (cursorTime < sel.start || cursorTime >= sel.end - 0.02) {
+      cursorTime = sel.start;
     }
-    startBoundedPlayback(currentCursorTime, audioBuffer.duration, 'full');
+    startSingleClipPlayback(sel, cursorTime, sel.end);
   }
 
-  function startBoundedPlayback(startOffsetSec, limitEndSec, scope) {
-    stopSourceOnly();
-    if (!audioBuffer) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+  function startSingleClipPlayback(item, offsetSec, limitEndSec) {
+    stopAllAudioNodes();
+    ensureAudioCtx();
 
-    const playDuration = limitEndSec - startOffsetSec;
-    if (playDuration <= 0.005) {
-      pauseAudio(false);
-      return;
-    }
+    const dur = limitEndSec - offsetSec;
+    if (dur <= 0.01) { pausePlayback(); return; }
 
     const src = audioCtx.createBufferSource();
-    src.buffer = audioBuffer;
-    src.connect(audioCtx.destination);
-    // פרמטר שלישי (playDuration) מבטיח שהמנוע ינגן אך ורק עד סוף הקטע ולא תו אחד מעבר!
-    src.start(0, startOffsetSec, playDuration);
+    src.buffer = item.buffer;
 
-    activeSource = src;
+    const gainNode = audioCtx.createGain();
+    const now = audioCtx.currentTime;
+    const clipTotal = item.end - item.start;
+
+    gainNode.gain.setValueAtTime(item.gain, now);
+    if (item.fadeIn > 0 && offsetSec < item.start + item.fadeIn) {
+      const remFade = (item.start + item.fadeIn) - offsetSec;
+      gainNode.gain.setValueAtTime(0.01, now);
+      gainNode.gain.linearRampToValueAtTime(item.gain, now + Math.min(remFade, dur));
+    }
+    if (item.fadeOut > 0 && limitEndSec > item.end - item.fadeOut) {
+      const fadeStartOffset = Math.max(0, (item.end - item.fadeOut) - offsetSec);
+      gainNode.gain.setValueAtTime(item.gain, now + fadeStartOffset);
+      gainNode.gain.linearRampToValueAtTime(0.001, now + dur);
+    }
+
+    src.connect(gainNode);
+    gainNode.connect(masterGainNode);
+    src.start(0, offsetSec, dur);
+
+    activeNodes.push(src);
     isPlaying = true;
-    playScope = scope;
-    playbackAnchorCtxTime = audioCtx.currentTime;
-    playbackAnchorAudioTime = startOffsetSec;
-    activeClipLimitEnd = limitEndSec;
-
-    updateTransportButtons();
+    playMode = 'clip';
+    playStartCtxTime = now;
+    playStartAudioTime = offsetSec;
+    playLimitEnd = limitEndSec;
+    updatePlayButtons();
 
     src.onended = () => {
-      if (isPlaying && activeSource === src) {
-        isPlaying = false;
-        activeSource = null;
-        if (rafId) cancelAnimationFrame(rafId);
-        currentCursorTime = limitEndSec;
-        updateClockDisplay();
-        updateTransportButtons();
-        drawWaveform();
+      if (isPlaying && playMode === 'clip') {
+        if (document.getElementById('loopCheck').checked) {
+          cursorTime = item.start;
+          startSingleClipPlayback(item, item.start, item.end);
+        } else {
+          cursorTime = limitEndSec;
+          pausePlayback();
+        }
       }
     };
 
-    const animatePlayhead = () => {
-      if (!isPlaying) return;
-      const elapsed = audioCtx.currentTime - playbackAnchorCtxTime;
-      const pos = playbackAnchorAudioTime + elapsed;
-
-      if (pos >= activeClipLimitEnd) {
-        currentCursorTime = activeClipLimitEnd;
-        pauseAudio(false);
+    const loop = () => {
+      if (!isPlaying || playMode !== 'clip') return;
+      const pos = playStartAudioTime + (audioCtx.currentTime - playStartCtxTime);
+      if (pos >= playLimitEnd) {
+        cursorTime = playLimitEnd;
+        if (document.getElementById('loopCheck').checked) {
+          cursorTime = item.start;
+          startSingleClipPlayback(item, item.start, item.end);
+        } else {
+          pausePlayback();
+        }
         return;
       }
-
-      currentCursorTime = pos;
-      updateClockDisplay();
-      drawWaveform();
-      rafId = requestAnimationFrame(animatePlayhead);
+      cursorTime = pos;
+      document.getElementById('liveClock').textContent = formatTime(cursorTime);
+      drawAllCanvases();
+      rafId = requestAnimationFrame(loop);
     };
-
     if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(animatePlayhead);
+    rafId = requestAnimationFrame(loop);
   }
 
-  function pauseAudio(resetToZero) {
-    if (isPlaying && audioCtx) {
-      const elapsed = audioCtx.currentTime - playbackAnchorCtxTime;
-      const maxLimit = activeClipLimitEnd !== null ? activeClipLimitEnd : (audioBuffer ? audioBuffer.duration : 0);
-      currentCursorTime = Math.min(maxLimit, playbackAnchorAudioTime + elapsed);
+  // ניגון כל הרשימה ברצף + בדיקת מעבר מדויקת
+  function togglePlayAllSequence() {
+    if (!items.length) return;
+    if (isPlaying && playMode === 'sequence') {
+      pausePlayback();
+      return;
+    }
+    playSequenceFromIndex(0, 0);
+  }
+
+  function testNextTransition() {
+    if (items.length < 2) {
+      showToast('⚠️ הוסף לפחות 2 קטעים לרשימה כדי לבדוק מעבר');
+      return;
+    }
+    const idx = Math.max(0, items.findIndex(x => x.id === selectedId));
+    const nextIdx = idx < items.length - 1 ? idx + 1 : 0;
+    previewTransitionBetween(idx, nextIdx);
+  }
+
+  function previewTransitionBetween(idxA, idxB) {
+    if (!items[idxA] || !items[idxB]) return;
+    const itemA = items[idxA];
+    const startPreviewA = Math.max(itemA.start, itemA.end - 4);
+    playSequenceSubset([
+      { item: itemA, start: startPreviewA, end: itemA.end },
+      { item: items[idxB], start: items[idxB].start, end: Math.min(items[idxB].end, items[idxB].start + 4) }
+    ]);
+    showToast(`🎧 משמיע מעבר: ${itemA.title} ➔ ${items[idxB].title}`);
+  }
+
+  function playSequenceFromIndex(startIndex) {
+    const subset = items.slice(startIndex).map(it => ({ item: it, start: it.start, end: it.end }));
+    playSequenceSubset(subset);
+  }
+
+  function playSequenceSubset(list) {
+    stopAllAudioNodes();
+    ensureAudioCtx();
+    if (!list.length) return;
+
+    const transType = document.getElementById('transitionType').value;
+    const transDur = parseFloat(document.getElementById('transitionDur').value);
+
+    let when = audioCtx.currentTime + 0.05;
+    seqSchedule = [];
+
+    list.forEach((seg, i) => {
+      const it = seg.item;
+      const dur = seg.end - seg.start;
+      if (dur <= 0.02) return;
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = it.buffer;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(it.gain, when);
+
+      const cf = (transType === 'crossfade') ? Math.min(transDur, dur * 0.4) : 0.015;
+      if (i > 0 && cf > 0) {
+        g.gain.setValueAtTime(0.001, when);
+        g.gain.linearRampToValueAtTime(it.gain, when + cf);
+      }
+      if (i < list.length - 1 && cf > 0) {
+        g.gain.setValueAtTime(it.gain, when + dur - cf);
+        g.gain.linearRampToValueAtTime(0.001, when + dur);
+      }
+
+      src.connect(g);
+      g.connect(masterGainNode);
+      src.start(when, seg.start, dur);
+      activeNodes.push(src);
+
+      seqSchedule.push({
+        itemId: it.id,
+        ctxStart: when,
+        ctxEnd: when + dur,
+        audioStart: seg.start
+      });
+
+      if (i === list.length - 1) {
+        src.onended = () => {
+          if (isPlaying && playMode === 'sequence') pausePlayback();
+        };
+      }
+
+      if (transType === 'crossfade') {
+        when += Math.max(0.05, dur - cf);
+      } else if (transType === 'gap') {
+        when += dur + transDur;
+      } else {
+        when += dur;
+      }
+    });
+
+    isPlaying = true;
+    playMode = 'sequence';
+    updatePlayButtons();
+
+    const tick = () => {
+      if (!isPlaying || playMode !== 'sequence') return;
+      const now = audioCtx.currentTime;
+      const cur = seqSchedule.find(s => now >= s.ctxStart && now <= s.ctxEnd);
+      if (cur) {
+        if (selectedId !== cur.itemId) {
+          selectedId = cur.itemId;
+          renderPlaylist();
+          renderMasterTimeline();
+        }
+        cursorTime = cur.audioStart + (now - cur.ctxStart);
+        document.getElementById('liveClock').textContent = formatTime(cursorTime);
+        drawAllCanvases();
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pausePlayback() {
+    if (isPlaying && playMode === 'clip' && audioCtx) {
+      const pos = playStartAudioTime + (audioCtx.currentTime - playStartCtxTime);
+      cursorTime = Math.min(playLimitEnd, pos);
     }
     isPlaying = false;
-    stopSourceOnly();
+    stopAllAudioNodes();
     if (rafId) cancelAnimationFrame(rafId);
-    if (resetToZero) currentCursorTime = 0;
-
-    updateTransportButtons();
-    updateClockDisplay();
-    if (audioBuffer) drawWaveform();
+    updatePlayButtons();
+    document.getElementById('liveClock').textContent = formatTime(cursorTime);
+    drawAllCanvases();
   }
 
-  function stopSourceOnly() {
-    if (activeSource) {
-      const old = activeSource;
-      activeSource = null;
-      try { old.onended = null; old.stop(); } catch (e) {}
+  function stopAllAudioNodes() {
+    activeNodes.forEach(n => { try { n.onended = null; n.stop(); } catch (e) {} });
+    activeNodes = [];
+  }
+
+  function updatePlayButtons() {
+    document.getElementById('playClipBtn').textContent = (isPlaying && playMode === 'clip') ? '⏸ מנגן קטע...' : '▶ נגן קטע נבחר';
+    document.getElementById('playAllBtn').textContent = (isPlaying && playMode === 'sequence') ? '⏸ מנגן רצף...' : '⏩ נגן הכל ברצף';
+  }
+
+  // =========================================================
+  // ייצוא ושמירה לקובץ בתיקיית ההורדות (Downloads)
+  // =========================================================
+  async function exportAudioFiles() {
+    if (!items.length) {
+      showToast('⚠️ אין קטעים ברשימה לשמירה');
+      return;
     }
-  }
+    const scope = document.getElementById('exportScope').value;
+    const quality = document.getElementById('exportQuality').value;
+    const mono = (quality === 'wavMono');
 
-  function updateTransportButtons() {
-    const clipBtn = document.getElementById('playClipBtn');
-    const fullBtn = document.getElementById('playFullBtn');
-
-    if (isPlaying && playScope === 'clip') {
-      clipBtn.textContent = '⏸ השהה במקום';
-      fullBtn.textContent = '▶ נגן שיר מלא';
-    } else if (isPlaying && playScope === 'full') {
-      clipBtn.textContent = '▶ נגן קטע נבחר בלבד';
-      fullBtn.textContent = '⏸ השהה שיר מלא';
-    } else {
-      clipBtn.textContent = '▶ נגן קטע נבחר בלבד';
-      fullBtn.textContent = '▶ נגן שיר מלא';
-    }
-  }
-
-  function updateClockDisplay() {
-    document.getElementById('livePlayheadClock').textContent = formatTime(currentCursorTime);
-  }
-
-  // חישוב סגמנטים לייצוא ושמירה ישירה לתיקיית ההורדות (Downloads)
-  function getExportSegments() {
-    const sorted = [...clips].sort((a, b) => a.start - b.start);
-    if (cutMode === 'keep') {
-      return sorted.map(c => ({ start: c.start, end: c.end }));
-    } else {
-      const out = [];
-      let ptr = 0;
-      for (const c of sorted) {
-        if (c.start > ptr) out.push({ start: ptr, end: c.start });
-        ptr = Math.max(ptr, c.end);
+    if (scope === 'single') {
+      const sel = getSelectedItem();
+      if (!sel) return;
+      const blob = await renderListToWav([sel], false, mono);
+      downloadFile(blob, `${sel.title}_cut.wav`);
+      showToast('✅ הקטע נשמר בתיקיית ההורדות!');
+    } else if (scope === 'separate') {
+      for (let i = 0; i < items.length; i++) {
+        const blob = await renderListToWav([items[i]], false, mono);
+        downloadFile(blob, `${i + 1}_${items[i].title}_cut.wav`);
       }
-      if (ptr < audioBuffer.duration) out.push({ start: ptr, end: audioBuffer.duration });
-      return out;
-    }
-  }
-
-  async function exportFinalAudio() {
-    if (!audioBuffer) return;
-    const segments = getExportSegments();
-    if (!segments.length) return;
-
-    const exportMode = document.getElementById('exportModeSelect').value;
-    const smoothFade = document.getElementById('antiClickFade').checked;
-
-    if (exportMode === 'separate' && cutMode === 'keep') {
-      for (let i = 0; i < segments.length; i++) {
-        const wav = await renderToWav([segments[i]], smoothFade);
-        triggerDownload(wav, `${baseFileName}_part_${i + 1}.wav`);
-      }
-      showToast(`✅ נשמרו ${segments.length} קבצים בתיקיית ההורדות!`);
+      showToast(`✅ נשמרו ${items.length} קבצים בתיקיית ההורדות!`);
     } else {
-      const wav = await renderToWav(segments, smoothFade);
-      triggerDownload(wav, `${baseFileName}_cut.wav`);
-      showToast('✅ השיר החתוך נשמר בתיקיית ההורדות!');
+      const blob = await renderListToWav(items, true, mono);
+      downloadFile(blob, `AudioStudio_Mix_${items.length}_tracks.wav`);
+      showToast('✅ המיקס המחובר נשמר בתיקיית ההורדות!');
     }
   }
 
-  async function renderToWav(segments, smoothFade) {
-    const sr = audioBuffer.sampleRate;
-    const ch = audioBuffer.numberOfChannels;
-    const totalSamples = segments.reduce((acc, s) => acc + Math.floor((s.end - s.start) * sr), 0);
+  async function renderListToWav(list, useTransitions, forceMono) {
+    const sampleRate = 44100;
+    const channels = forceMono ? 1 : 2;
+    const transType = useTransitions ? document.getElementById('transitionType').value : 'cut';
+    const transDur = useTransitions ? parseFloat(document.getElementById('transitionDur').value) : 0;
 
-    const offline = new OfflineAudioContext(ch, Math.max(1, totalSamples), sr);
+    let totalDur = 0;
+    list.forEach((it, idx) => {
+      const d = Math.max(0.05, it.end - it.start);
+      totalDur += d;
+      if (idx > 0) {
+        if (transType === 'crossfade') totalDur -= Math.min(transDur, d * 0.4);
+        if (transType === 'gap') totalDur += transDur;
+      }
+    });
+
+    const offline = new OfflineAudioContext(channels, Math.max(1, Math.ceil(totalDur * sampleRate)), sampleRate);
     let cursor = 0;
-    const fade = smoothFade ? 0.015 : 0;
 
-    for (const seg of segments) {
-      const d = seg.end - seg.start;
-      if (d <= 0) continue;
-
+    list.forEach((it, idx) => {
+      const d = Math.max(0.05, it.end - it.start);
       const src = offline.createBufferSource();
-      src.buffer = audioBuffer;
-      const gain = offline.createGain();
+      src.buffer = it.buffer;
 
-      if (fade > 0 && d > fade * 2) {
-        gain.gain.setValueAtTime(0.001, cursor);
-        gain.gain.linearRampToValueAtTime(1, cursor + fade);
-        gain.gain.setValueAtTime(1, cursor + d - fade);
-        gain.gain.linearRampToValueAtTime(0.001, cursor + d);
+      const g = offline.createGain();
+      g.gain.setValueAtTime(it.gain, cursor);
+
+      const fadeInEff = Math.max(it.fadeIn, (idx > 0 && transType === 'crossfade') ? Math.min(transDur, d * 0.4) : 0.012);
+      const fadeOutEff = Math.max(it.fadeOut, (idx < list.length - 1 && transType === 'crossfade') ? Math.min(transDur, d * 0.4) : 0.012);
+
+      if (fadeInEff > 0 && d > fadeInEff) {
+        g.gain.setValueAtTime(0.001, cursor);
+        g.gain.linearRampToValueAtTime(it.gain, cursor + fadeInEff);
+      }
+      if (fadeOutEff > 0 && d > fadeOutEff) {
+        g.gain.setValueAtTime(it.gain, cursor + d - fadeOutEff);
+        g.gain.linearRampToValueAtTime(0.001, cursor + d);
       }
 
-      src.connect(gain);
-      gain.connect(offline.destination);
-      src.start(cursor, seg.start, d);
-      cursor += d;
-    }
+      src.connect(g);
+      g.connect(offline.destination);
+      src.start(cursor, it.start, d);
+
+      if (transType === 'crossfade') {
+        cursor += Math.max(0.05, d - Math.min(transDur, d * 0.4));
+      } else if (transType === 'gap') {
+        cursor += d + transDur;
+      } else {
+        cursor += d;
+      }
+    });
 
     const rendered = await offline.startRendering();
-    return bufferToWavBlob(rendered);
+    return encodeWav(rendered);
   }
 
-  function bufferToWavBlob(buffer) {
+  function encodeWav(buffer) {
     const numCh = buffer.numberOfChannels;
     const sr = buffer.sampleRate;
     const samples = buffer.length;
     const dataBytes = samples * numCh * 2;
     const ab = new ArrayBuffer(44 + dataBytes);
-    const view = new DataView(ab);
+    const v = new DataView(ab);
 
-    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + dataBytes, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, numCh, true);
-    view.setUint32(24, sr, true);
-    view.setUint32(28, sr * numCh * 2, true);
-    view.setUint16(32, numCh * 2, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, 'data');
-    view.setUint32(40, dataBytes, true);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF');
+    v.setUint32(4, 36 + dataBytes, true);
+    str(8, 'WAVE');
+    str(12, 'fmt ');
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, numCh, true);
+    v.setUint32(24, sr, true);
+    v.setUint32(28, sr * numCh * 2, true);
+    v.setUint16(32, numCh * 2, true);
+    v.setUint16(34, 16, true);
+    str(36, 'data');
+    v.setUint32(40, dataBytes, true);
 
     let offset = 44;
     const chData = Array.from({ length: numCh }, (_, i) => buffer.getChannelData(i));
     for (let i = 0; i < samples; i++) {
       for (let c = 0; c < numCh; c++) {
         let s = Math.max(-1, Math.min(1, chData[c][i]));
-        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        v.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
         offset += 2;
       }
     }
     return new Blob([ab], { type: 'audio/wav' });
   }
 
-  function triggerDownload(blob, filename) {
+  function downloadFile(blob, name) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.style.display = 'none';
     a.href = url;
-    a.download = filename;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 500);
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
   }
 
   function formatTime(sec) {
     const csTotal = Math.round(sec * 100);
     const cs = csTotal % 100;
-    const secTotal = Math.floor(csTotal / 100);
-    const s = secTotal % 60;
-    const m = Math.floor(secTotal / 60);
+    const sTotal = Math.floor(csTotal / 100);
+    const s = sTotal % 60;
+    const m = Math.floor(sTotal / 60);
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
   }
 
   function parseTime(str) {
     str = str.trim();
     if (str.includes(':')) {
-      const parts = str.split(':');
-      const m = parseFloat(parts[0]);
-      const s = parseFloat(parts[1]);
+      const [m, s] = str.split(':').map(parseFloat);
       return (isNaN(m) || isNaN(s)) ? NaN : m * 60 + s;
     }
     return parseFloat(str);
@@ -1480,14 +1877,7 @@
 
   function round2(n) { return Math.round(n * 100) / 100; }
 
-  function hexToRgba(hex, alpha) {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `rgba(${r},${g},${b},${alpha})`;
-  }
-
-  window.addEventListener('resize', () => { if (audioBuffer) drawWaveform(); });
+  window.addEventListener('resize', drawAllCanvases);
 </script>
 </body>
 </html>
