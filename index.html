@@ -4,397 +4,453 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Audio Cut & Mix Studio Pro — אולפן חיתוך וחיבור שירים</title>
+<title>ONE AUDIO LAB — קונסולת חיתוך ועריכת שירים</title>
 <style>
   :root, [data-theme="dark"] {
-    --bg-app: #06080e;
-    --bg-ambient: radial-gradient(circle at 15% 0%, rgba(43, 127, 255, 0.14), transparent 45%),
-                  radial-gradient(circle at 85% 10%, rgba(0, 210, 255, 0.10), transparent 40%),
-                  #06080e;
-    --surface-1: #0e131f;
-    --surface-2: #151c2c;
-    --surface-3: #1e273b;
-    --wave-bg: #080b12;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --primary: #2b7fff;
-    --primary-glow: rgba(43, 127, 255, 0.35);
-    --cyan: #00d2ff;
-    --emerald: #00d68f;
-    --amber: #f59e0b;
-    --crimson: #ff3b5c;
-    --playhead: #ffffff;
-    --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.4);
+    --bg-canvas: #04060a;
+    --bg-mesh:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(37, 99, 235, 0.22), transparent),
+      radial-gradient(ellipse 60% 45% at 85% 5%, rgba(6, 182, 212, 0.16), transparent),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(99, 102, 241, 0.12), transparent),
+      #04060a;
+    --chassis: rgba(13, 18, 29, 0.78);
+    --module: rgba(20, 27, 43, 0.85);
+    --module-elevated: rgba(28, 37, 58, 0.92);
+    --recessed: #070a12;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --border-specular: rgba(255, 255, 255, 0.18);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-dim: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-amber: #f59e0b;
+    --accent-emerald: #10b981;
+    --accent-crimson: #f43f5e;
+    --glow-blue: 0 0 28px rgba(59, 130, 246, 0.42);
+    --glow-cyan: 0 0 24px rgba(6, 182, 212, 0.35);
+    --chassis-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --knob-body: radial-gradient(circle at 35% 30%, #334155, #0f172a 75%);
   }
 
   [data-theme="light"] {
-    --bg-app: #f1f5f9;
-    --bg-ambient: radial-gradient(circle at 15% 0%, rgba(43, 127, 255, 0.08), transparent 50%),
-                  #f1f5f9;
-    --surface-1: #ffffff;
-    --surface-2: #f8fafc;
-    --surface-3: #e2e8f0;
-    --wave-bg: #eef2f6;
-    --border: rgba(15, 23, 42, 0.10);
-    --border-strong: rgba(15, 23, 42, 0.22);
-    --text-main: #0f172a;
-    --text-muted: #475569;
-    --primary: #1d63dc;
-    --primary-glow: rgba(29, 99, 220, 0.22);
-    --cyan: #0284c7;
-    --emerald: #059669;
-    --amber: #d97706;
-    --crimson: #e11d48;
-    --playhead: #0f172a;
-    --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07);
+    --bg-canvas: #e9eef5;
+    --bg-mesh:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59, 130, 246, 0.14), transparent),
+      radial-gradient(ellipse 60% 45% at 85% 5%, rgba(6, 182, 212, 0.12), transparent),
+      #e9eef5;
+    --chassis: rgba(255, 255, 255, 0.86);
+    --module: rgba(248, 250, 252, 0.94);
+    --module-elevated: #ffffff;
+    --recessed: #e2e8f0;
+    --border-hairline: rgba(15, 23, 42, 0.09);
+    --border-specular: rgba(15, 23, 42, 0.18);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-dim: #64748b;
+    --accent-blue: #2563eb;
+    --accent-cyan: #0284c7;
+    --accent-amber: #d97706;
+    --accent-emerald: #059669;
+    --accent-crimson: #e11d48;
+    --glow-blue: 0 8px 24px rgba(37, 99, 235, 0.24);
+    --glow-cyan: 0 8px 20px rgba(2, 132, 199, 0.2);
+    --chassis-shadow: 0 20px 50px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --knob-body: radial-gradient(circle at 35% 30%, #ffffff, #cbd5e1 80%);
   }
 
   * {
     box-sizing: border-box;
-    font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
     margin: 0;
-    background: var(--bg-ambient);
-    color: var(--text-main);
+    background: var(--bg-mesh);
+    color: var(--text-primary);
     min-height: 100vh;
-    padding: 16px 18px 36px;
-    transition: background 0.25s ease, color 0.25s ease;
+    padding: 18px 20px 44px;
+    transition: background 0.35s ease, color 0.3s ease;
   }
 
-  .app-container {
-    max-width: 1380px;
+  .console-wrapper {
+    max-width: 1440px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* =========================================================
+     1. באנר פתיחה קולנועי צף עם אנימציית הילה וספקטרום
+     ========================================================= */
+  .cinema-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 22px 30px;
+    background: linear-gradient(120deg, rgba(12, 20, 38, 0.95) 0%, rgba(23, 39, 74, 0.92) 50%, rgba(10, 18, 34, 0.96) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    animation: cinemaDrop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .cinema-banner::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), rgba(59, 130, 246, 0.4), transparent);
+    width: 65%;
+    transform: skewX(-25deg);
+    animation: beamSweep 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes cinemaDrop {
+    0% { opacity: 0; transform: translateY(-24px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes beamSweep {
+    0% { right: -90%; }
+    45% { right: 145%; }
+    100% { right: 145%; }
+  }
+
+  .banner-core {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+  }
+
+  .kinetic-eq {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 48px;
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.22);
+  }
+
+  .kinetic-eq span {
+    width: 4.5px;
+    height: 26px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #38bdf8, #3b82f6);
+    animation: waveBar 1.05s ease-in-out infinite alternate;
+  }
+  .kinetic-eq span:nth-child(1) { animation-delay: 0.0s; }
+  .kinetic-eq span:nth-child(2) { animation-delay: 0.18s; }
+  .kinetic-eq span:nth-child(3) { animation-delay: 0.36s; }
+  .kinetic-eq span:nth-child(4) { animation-delay: 0.12s; }
+  .kinetic-eq span:nth-child(5) { animation-delay: 0.28s; }
+  .kinetic-eq span:nth-child(6) { animation-delay: 0.44s; }
+
+  @keyframes waveBar {
+    0% { transform: scaleY(0.28); opacity: 0.65; }
+    100% { transform: scaleY(1.12); opacity: 1; }
+  }
+
+  .banner-title-main {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #ffffff 0%, #bae6fd 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .banner-title-sub {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-top: 3px;
+  }
+
+  .btn-dismiss {
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .btn-dismiss:hover {
+    background: var(--accent-crimson);
+    border-color: var(--accent-crimson);
+    color: #fff;
+    transform: rotate(90deg) scale(1.08);
+  }
+
+  /* =========================================================
+     2. סרגל שליטה עליון (One UI Spatial Header)
+     ========================================================= */
+  .top-dock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: var(--chassis);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 26px;
+    padding: 14px 24px;
+    box-shadow: var(--chassis-shadow);
+  }
+
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .emblem-3d {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    box-shadow: var(--glow-blue), inset 0 1px 1px rgba(255,255,255,0.45);
+  }
+
+  .brand-identity h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+
+  .brand-identity p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .dock-telemetry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .telemetry-chip {
+    background: var(--recessed);
+    border: 1px solid var(--border-hairline);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .telemetry-chip b { color: var(--accent-cyan); font-size: 0.9rem; }
+
+  .mode-pill-btn {
+    background: var(--module-elevated);
+    border: 1px solid var(--border-specular);
+    color: var(--text-primary);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    transition: all 0.2s ease;
+  }
+  .mode-pill-btn:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+
+  /* =========================================================
+     3. פריסת הקונסולה הראשית (Main Cockpit + Track Rack)
+     ========================================================= */
+  .cockpit-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1080px) {
+    .cockpit-grid { grid-template-columns: 1fr; }
+  }
+
+  .glass-module {
+    background: var(--chassis);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: var(--chassis-shadow);
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
 
-  /* באנר פתיחה אישי מונפש */
-  .hero-welcome-banner {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #0b1324 0%, #142647 50%, #0b1528 100%);
-    border: 1px solid rgba(0, 210, 255, 0.35);
-    border-radius: 22px;
-    padding: 20px 26px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    animation: heroSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .hero-welcome-banner::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: -130%;
-    width: 85%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(43, 127, 255, 0.25), rgba(0, 210, 255, 0.35), transparent);
-    transform: skewX(-24deg);
-    animation: lightSweep 4s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  @keyframes heroSlideIn {
-    0% { opacity: 0; transform: translateY(-18px) scale(0.97); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @keyframes lightSweep {
-    0% { right: -110%; }
-    45% { right: 150%; }
-    100% { right: 150%; }
-  }
-
-  .welcome-left {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    z-index: 2;
-  }
-
-  .eq-visualizer {
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-    height: 40px;
-    padding: 7px 11px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(0, 210, 255, 0.3);
-    border-radius: 14px;
-  }
-
-  .eq-bar {
-    width: 4.5px;
-    border-radius: 99px;
-    background: linear-gradient(180deg, #00d2ff, #2b7fff);
-    animation: eqPulse 1s ease-in-out infinite alternate;
-  }
-  .eq-bar:nth-child(1) { height: 14px; animation-delay: 0.0s; }
-  .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.2s; }
-  .eq-bar:nth-child(3) { height: 18px; animation-delay: 0.4s; }
-  .eq-bar:nth-child(4) { height: 28px; animation-delay: 0.15s; }
-  .eq-bar:nth-child(5) { height: 15px; animation-delay: 0.35s; }
-
-  @keyframes eqPulse {
-    0% { transform: scaleY(0.35); opacity: 0.7; }
-    100% { transform: scaleY(1.15); opacity: 1; }
-  }
-
-  .welcome-greeting {
-    font-size: 1.4rem;
-    font-weight: 800;
-    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 55%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .welcome-slogan {
-    font-size: 1.02rem;
-    font-weight: 600;
-    color: #cbd5e1;
-    margin-top: 2px;
-  }
-
-  .banner-close {
-    z-index: 2;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .banner-close:hover { background: var(--crimson); color: #fff; transform: rotate(90deg); }
-
-  /* סרגל עליון */
-  .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 12px 20px;
-    box-shadow: var(--shadow-card);
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #2b7fff, #1d4ed8);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 1.2rem;
-    box-shadow: 0 6px 18px var(--primary-glow);
-  }
-
-  .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
-  .brand span { font-size: 0.8rem; color: var(--text-muted); }
-
-  .topbar-stats {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .stat-pill {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-pill b { color: var(--emerald); }
-
-  .theme-toggle {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    color: var(--text-main);
-    padding: 7px 15px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: 0.2s;
-  }
-  .theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
-
-  /* פריסת עבודה ראשית: פאנל עריכה מימין + רשימת שירים משמאל */
-  .studio-grid {
-    display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 14px;
-    align-items: start;
-  }
-
-  @media (max-width: 1040px) {
-    .studio-grid { grid-template-columns: 1fr; }
-  }
-
-  .card {
-    background: var(--surface-1);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 18px;
-    box-shadow: var(--shadow-card);
-  }
-
-  .card-header {
+  .module-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 12px;
   }
 
-  .card-title {
-    font-size: 0.96rem;
+  .module-label {
+    font-size: 0.95rem;
     font-weight: 800;
-    color: var(--primary);
+    letter-spacing: -0.2px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  /* כפתורים כלליים */
+  .module-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+  }
+
+  /* כפתורים טקטיליים */
   button {
     border: none;
-    border-radius: 12px;
-    padding: 8px 14px;
+    border-radius: 14px;
+    padding: 9px 15px;
     font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: all 0.16s ease;
+    gap: 7px;
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  .btn-primary {
-    background: linear-gradient(135deg, #2b7fff, #1d63dc);
+  .btn-tactile {
+    background: var(--module-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+  }
+  .btn-tactile:hover:not(:disabled) { border-color: var(--border-specular); background: var(--module); }
+
+  .btn-blue-pro {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
     color: #fff;
-    box-shadow: 0 4px 14px var(--primary-glow);
+    box-shadow: var(--glow-blue), inset 0 1px 0 rgba(255,255,255,0.3);
   }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-blue-pro:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
 
-  .btn-amber {
+  .btn-amber-pro {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
   }
-  .btn-amber:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-amber-pro:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
 
-  .btn-emerald {
-    background: linear-gradient(135deg, #00d68f, #059669);
-    color: #032619;
+  .btn-emerald-master {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #022c22;
     font-weight: 800;
-    padding: 11px 22px;
-    font-size: 0.94rem;
-    box-shadow: 0 6px 20px rgba(0, 214, 143, 0.28);
+    font-size: 0.96rem;
+    padding: 13px 26px;
+    border-radius: 999px;
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
   }
-  .btn-emerald:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+  .btn-emerald-master:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1.5px); }
 
-  .btn-danger {
-    background: rgba(255, 59, 92, 0.14);
-    color: var(--crimson);
-    border: 1px solid rgba(255, 59, 92, 0.35);
+  .btn-crimson-soft {
+    background: rgba(244, 63, 94, 0.14);
+    color: var(--accent-crimson);
+    border: 1px solid rgba(244, 63, 94, 0.3);
   }
-  .btn-danger:hover:not(:disabled) { background: var(--crimson); color: #fff; }
+  .btn-crimson-soft:hover:not(:disabled) { background: var(--accent-crimson); color: #fff; }
 
-  .btn-soft {
-    background: var(--surface-2);
-    color: var(--text-main);
-    border: 1px solid var(--border);
-  }
-  .btn-soft:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-strong); }
+  .btn-compact { padding: 6px 11px; font-size: 0.79rem; border-radius: 10px; }
 
-  .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 9px; }
-
-  /* סרגל זום ומפת שיר */
-  .zoom-bar {
+  /* פקדי זום ומפת ניווט */
+  .zoom-cluster {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-  }
-
-  .zoom-badge {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    gap: 7px;
+    background: var(--recessed);
     padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 0.82rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+  }
+
+  .zoom-readout {
+    font-size: 0.8rem;
     font-weight: 800;
-    color: var(--cyan);
-    min-width: 46px;
+    color: var(--accent-cyan);
+    min-width: 42px;
     text-align: center;
+    font-variant-numeric: tabular-nums;
   }
 
-  input[type="range"] {
-    accent-color: var(--primary);
-    cursor: pointer;
-  }
+  input[type="range"] { accent-color: var(--accent-blue); cursor: pointer; }
 
-  /* מפת שיר מלאה (Minimap) */
-  .minimap-box {
+  /* מפת ניווט עליונה (Minimap) */
+  .minimap-strip {
+    height: 36px;
     width: 100%;
-    height: 34px;
-    background: var(--wave-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 8px;
-    position: relative;
+    background: var(--recessed);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
     overflow: hidden;
+    position: relative;
     cursor: pointer;
   }
-  .minimap-box canvas { width: 100%; height: 100%; display: block; }
+  .minimap-strip canvas { width: 100%; height: 100%; display: block; }
 
-  /* גל קול ראשי */
-  .wave-scroll {
+  /* תצוגת גל קול ראשי + VU Meter */
+  .scope-and-vu {
+    display: grid;
+    grid-template-columns: 1fr 28px;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .waveform-housing {
     width: 100%;
     overflow-x: auto;
-    background: var(--wave-bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: var(--recessed);
+    border: 1px solid var(--border-hairline);
+    border-radius: 18px;
     position: relative;
+    box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.35);
   }
 
   .wave-stage {
     position: relative;
-    height: 200px;
+    height: 225px;
     min-width: 100%;
     user-select: none;
     touch-action: none;
@@ -403,535 +459,638 @@
 
   .wave-stage canvas { width: 100%; height: 100%; display: block; }
 
-  .empty-wave-overlay {
+  /* מד עוצמה חי (Stereo VU Meter) */
+  .vu-column {
+    background: var(--recessed);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .vu-bar-track {
+    width: 7px;
+    height: 100%;
+    background: rgba(255,255,255,0.05);
+    border-radius: 99px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .vu-fill {
+    width: 100%;
+    height: 4%;
+    background: linear-gradient(0deg, #10b981 0%, #06b6d4 60%, #f59e0b 85%, #f43f5e 100%);
+    border-radius: 99px;
+    transition: height 0.06s linear;
+  }
+
+  /* מסך העלאה ריק */
+  .drop-overlay {
     position: absolute;
     inset: 0;
+    background: var(--recessed);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    color: var(--text-muted);
-    font-size: 0.94rem;
+    gap: 10px;
+    z-index: 6;
     cursor: pointer;
-    background: var(--wave-bg);
-    z-index: 5;
+    text-align: center;
+    padding: 20px;
   }
-  .empty-wave-overlay:hover { color: var(--primary); }
+  .drop-overlay:hover .drop-orb { transform: scale(1.08); border-color: var(--accent-cyan); }
 
-  /* ציר זמן משולב (Master Timeline) */
-  .master-section {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
-
-  .master-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .master-track {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 58px;
-    background: var(--wave-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 6px 8px;
-    overflow-x: auto;
-  }
-
-  .master-block {
-    position: relative;
-    height: 44px;
-    border-radius: 9px;
-    padding: 5px 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: #fff;
-    font-size: 0.76rem;
-    font-weight: 700;
-    cursor: pointer;
-    min-width: 90px;
-    transition: 0.15s;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-  .master-block.selected { outline: 2.5px solid var(--playhead); }
-  .master-block .m-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .master-block .m-dur { opacity: 0.85; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
-
-  .transition-node {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--surface-2);
-    border: 1.5px solid var(--primary);
-    color: var(--primary);
+  .drop-orb {
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    background: var(--module-elevated);
+    border: 1.5px dashed var(--accent-blue);
     display: grid;
     place-items: center;
-    font-size: 0.85rem;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: 0.15s;
+    font-size: 1.8rem;
+    transition: 0.25s ease;
+    box-shadow: var(--glow-blue);
   }
-  .transition-node:hover { background: var(--primary); color: #fff; transform: scale(1.12); }
 
-  /* סרגל ניגון (Transport) */
-  .transport-row {
+  /* ציר זמן משולב (Master Sequence Strip) */
+  .sequence-dock {
+    background: var(--recessed);
+    border: 1px solid var(--border-hairline);
+    border-radius: 18px;
+    padding: 12px 14px;
+  }
+
+  .sequence-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
   }
 
-  .clock-and-vol {
+  .sequence-rail {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
+    min-height: 62px;
+    overflow-x: auto;
+    padding-bottom: 4px;
   }
 
-  .digital-clock {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--cyan);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 10px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* פאנל צד: רשימת שירים וקטעים */
-  .playlist-panel {
+  .seq-clip-pill {
+    height: 48px;
+    border-radius: 13px;
+    padding: 6px 12px;
+    color: #fff;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    min-width: 115px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.18s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .seq-clip-pill.selected { outline: 2.5px solid #fff; transform: translateY(-1px); }
+  .seq-clip-pill .t { font-size: 0.78rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seq-clip-pill .d { font-size: 0.72rem; opacity: 0.9; font-variant-numeric: tabular-nums; }
+
+  .cue-bridge-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--module-elevated);
+    border: 1.5px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    display: grid;
+    place-items: center;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: var(--glow-cyan);
+  }
+  .cue-bridge-btn:hover { background: var(--accent-cyan); color: #04060a; transform: scale(1.12); }
+
+  /* סרגל Transport חומרתי */
+  .transport-console {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
+    background: var(--module);
+    border: 1px solid var(--border-hairline);
+    border-radius: 20px;
+    padding: 12px 16px;
   }
 
-  .playlist-items {
+  .transport-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .digital-oled {
+    background: #030508;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    color: #38bdf8;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 7px 18px;
+    border-radius: 14px;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.8), 0 0 18px rgba(6, 182, 212, 0.16);
+  }
+
+  /* =========================================================
+     4. פאנל רשימת שירים וקטעים (Track Rack)
+     ========================================================= */
+  .rack-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 340px;
+    max-height: 390px;
     overflow-y: auto;
     padding-left: 2px;
+    flex: 1;
   }
 
-  .track-item {
-    background: var(--surface-2);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 12px;
+  .rack-card {
+    background: var(--module);
+    border: 1.5px solid var(--border-hairline);
+    border-radius: 16px;
+    padding: 11px 14px;
     cursor: pointer;
-    transition: 0.15s;
+    transition: all 0.18s ease;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
-  .track-item:hover { border-color: var(--border-strong); }
-  .track-item.active {
-    border-color: var(--primary);
-    background: linear-gradient(90deg, rgba(43, 127, 255, 0.12), var(--surface-2));
+  .rack-card:hover { border-color: var(--border-specular); }
+  .rack-card.active {
+    border-color: var(--accent-blue);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), var(--module));
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18);
   }
 
-  .track-item-top {
+  .rack-card-head {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 8px;
-    font-weight: 700;
-    font-size: 0.86rem;
+    font-weight: 800;
+    font-size: 0.87rem;
   }
 
-  .track-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .track-item-sub {
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .playlist-actions-grid {
+  .rack-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
-  /* פאנל כיוון מדויק ועמעום */
-  .precision-grid {
+  /* =========================================================
+     5. פאנל כיוון מדויק + חוגות סיבוביות (Rotary Knobs)
+     ========================================================= */
+  .lower-deck {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr 350px;
+    gap: 16px;
+  }
+  @media (max-width: 1080px) {
+    .lower-deck { grid-template-columns: 1fr; }
+  }
+
+  .bounds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 12px;
   }
 
-  .control-group {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
+  .bound-box {
+    background: var(--module);
+    border: 1px solid var(--border-hairline);
+    border-radius: 18px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
-  .control-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--text-muted);
+  .bound-box-top {
     display: flex;
     justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-secondary);
   }
 
-  .nudge-row {
+  .step-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 5px;
   }
 
-  .time-input {
-    width: 86px;
-    background: var(--surface-1);
-    border: 1px solid var(--border-strong);
-    color: var(--text-main);
-    border-radius: 8px;
-    padding: 5px 6px;
+  .oled-time-input {
+    width: 90px;
+    background: var(--recessed);
+    border: 1px solid var(--border-specular);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 6px;
     text-align: center;
     font-weight: 800;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-variant-numeric: tabular-nums;
   }
 
-  /* פאנל מעברים וייצוא */
-  .bottom-panels {
+  /* חוגות אולפן פיזיות (Rotary Hardware Knobs) */
+  .knobs-rack {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 14px;
-  }
-  @media (max-width: 1040px) {
-    .bottom-panels { grid-template-columns: 1fr; }
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--module);
+    border: 1px solid var(--border-hairline);
+    border-radius: 20px;
+    padding: 16px;
   }
 
-  select, input[type="number"] {
-    background: var(--surface-2);
-    color: var(--text-main);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 8px 12px;
+  .knob-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .rotary-dial {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--knob-body);
+    border: 2px solid var(--border-specular);
+    position: relative;
+    cursor: ns-resize;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.15);
+    display: grid;
+    place-items: center;
+  }
+
+  .rotary-dial::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    width: 4px;
+    height: 14px;
+    border-radius: 99px;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+    transform-origin: 50% 24px;
+  }
+
+  .knob-val-badge {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    background: var(--recessed);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .knob-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  select {
+    background: var(--module-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-specular);
+    border-radius: 12px;
+    padding: 9px 14px;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     outline: none;
+    cursor: pointer;
   }
 
-  .export-flex {
+  .export-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-hairline);
   }
 
-  .toast {
+  .toast-pill {
     position: fixed;
-    bottom: 22px;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: #0f172a;
+    background: rgba(15, 23, 42, 0.96);
     color: #fff;
-    border: 1px solid var(--emerald);
-    padding: 11px 22px;
+    border: 1px solid var(--accent-emerald);
+    padding: 12px 26px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 0.9rem;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    font-size: 0.92rem;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     opacity: 0;
     pointer-events: none;
-    transition: 0.28s;
+    transition: all 0.28s ease;
     z-index: 999;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
-<div class="app-container">
-  <!-- באנר פתיחה אישי עם אנימציה -->
-  <div class="hero-welcome-banner" id="welcomeBanner">
-    <div class="welcome-left">
-      <div class="eq-visualizer">
-        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+<div class="console-wrapper">
+  <!-- באנר פתיחה קולנועי אישי -->
+  <div class="cinema-banner" id="welcomeBanner">
+    <div class="banner-core">
+      <div class="kinetic-eq">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <div>
-        <div class="welcome-greeting">ברוך הבא מאיר בנג'י</div>
-        <div class="welcome-slogan">✂️ זהו, אני החלטתי, אני חותך בבשר החי</div>
+        <div class="banner-title-main">ברוך הבא מאיר בנג'י</div>
+        <div class="banner-title-sub">✂️ זהו, אני החלטתי, אני חותך בבשר החי</div>
       </div>
     </div>
-    <button class="banner-close" title="סגור הודעה" onclick="dismissBanner()">✕</button>
+    <button class="btn-dismiss" title="סגור הודעה" onclick="dismissBanner()">✕</button>
   </div>
 
-  <!-- סרגל עליון + כפתור מצב חשוך / רגיל -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">🎵</div>
+  <!-- סרגל עליון (Spatial Header + מתג מצב חשוך / רגיל) -->
+  <header class="top-dock">
+    <div class="brand-identity">
+      <div class="emblem-3d">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
       <div>
-        <h1>אולפן חיתוך וחיבור שירים Pro</h1>
-        <span>עריכה מרובת שירים, בדיקת מעברים, חיתוך ומיזוג 100% אופליין</span>
+        <h1>ONE AUDIO LAB</h1>
+        <p>קונסולת חיתוך, מיקס ומאסטרינג • שמירה ישירה לתיקיית ההורדות</p>
       </div>
     </div>
 
-    <div class="topbar-stats">
-      <div class="stat-pill">קטעים ברשימה: <b id="statCount">0</b></div>
-      <div class="stat-pill">אורך סופי משוער: <b id="statTotalDur">00:00.00</b></div>
-      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ מצב רגיל</button>
+    <div class="dock-telemetry">
+      <div class="telemetry-chip">קטעים בפרויקט: <b id="statCount">0</b></div>
+      <div class="telemetry-chip">אורך סופי משוער: <b id="statTotalDur">00:00.00</b></div>
+      <button class="mode-pill-btn" id="themeBtn" onclick="toggleTheme()">☀️ מצב רגיל</button>
     </div>
   </header>
 
-  <!-- סביבת עבודה מרכזית -->
-  <div class="studio-grid">
-    <!-- צד ימין: עורך גל קול, ציר זמן משולב ובקרת ניגון -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">
+  <!-- מסך העבודה המרכזי -->
+  <div class="cockpit-grid">
+    <!-- מודול עורך גל קול וציר זמן -->
+    <section class="glass-module">
+      <div class="module-header">
+        <div class="module-label">
+          <span class="dot"></span>
           <span>עורך גל קול וזום מדויק</span>
-          <span id="activeTrackLabel" style="color:var(--text-muted); font-weight:600; font-size:0.84rem;">— לא נבחר שיר</span>
+          <span id="activeTrackLabel" style="color:var(--text-secondary); font-weight:600; font-size:0.84rem;">— ממתין לטעינת שיר</span>
         </div>
 
-        <div class="zoom-bar">
-          <button class="btn-soft btn-sm" onclick="focusOnSelection()">🎯 התמקד בחיתוך</button>
-          <button class="btn-soft btn-sm" onclick="setZoom(1)">הצג הכל</button>
-          <span class="zoom-badge" id="zoomBadge">1.0x</span>
-          <button class="btn-soft btn-sm" onclick="stepZoom(0.5)">🔍 +</button>
-          <input type="range" id="zoomSlider" min="1" max="15" step="0.5" value="1" oninput="setZoom(parseFloat(this.value))" style="width:90px;">
-          <button class="btn-soft btn-sm" onclick="stepZoom(-0.5)">🔍 −</button>
+        <div class="zoom-cluster">
+          <button class="btn-tactile btn-compact" onclick="focusSelection()">🎯 התמקד בחיתוך</button>
+          <button class="btn-tactile btn-compact" onclick="setZoom(1)">הצג הכל</button>
+          <span class="zoom-readout" id="zoomReadout">1.0x</span>
+          <button class="btn-tactile btn-compact" onclick="stepZoom(0.5)">+</button>
+          <input type="range" id="zoomSlider" min="1" max="15" step="0.5" value="1" oninput="setZoom(parseFloat(this.value))" style="width:85px;">
+          <button class="btn-tactile btn-compact" onclick="stepZoom(-0.5)">−</button>
         </div>
       </div>
 
-      <!-- מפת שיר מלאה לניווט מהיר -->
-      <div class="minimap-box" id="minimapBox" title="מפת שיר מלאה — לחץ לקפיצה מהירה">
+      <!-- מפת ניווט מהיר -->
+      <div class="minimap-strip" id="minimapBox" title="מפת שיר מלאה — לחץ לקפיצה מהירה">
         <canvas id="minimapCanvas"></canvas>
       </div>
 
-      <!-- גל קול ראשי -->
-      <div class="wave-scroll" id="waveScroll">
-        <div class="wave-stage" id="waveStage">
-          <canvas id="waveCanvas"></canvas>
-          <div class="empty-wave-overlay" id="emptyOverlay" onclick="document.getElementById('fileInput').click()">
-            <div style="font-size:2rem;">📂</div>
-            <div><b>גרור לכאן קובצי שירים (MP3, WAV, M4A, FLAC...)</b> או לחץ להוספת שירים</div>
-            <div style="font-size:0.8rem;">ניתן לטעון כמה שירים יחד, לחתוך, לפצל ולחבר לרצועה אחת</div>
+      <!-- גל קול סימטרי + מד עוצמה חי -->
+      <div class="scope-and-vu">
+        <div class="waveform-housing" id="waveHousing">
+          <div class="wave-stage" id="waveStage">
+            <canvas id="waveCanvas"></canvas>
+            <div class="drop-overlay" id="dropOverlay" onclick="document.getElementById('fileInput').click()">
+              <div class="drop-orb">🎚️</div>
+              <div style="font-size:1.05rem; font-weight:800;">גרור לכאן שירים (MP3, WAV, M4A, FLAC) או לחץ לבחירה</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary);">ניתן לטעון מספר שירים במקביל, לחתוך בדיוק של מאית השנייה ולחבר למיקס</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- ציר זמן משולב (כל השירים והחיבורים) -->
-      <div class="master-section">
-        <div class="master-header">
-          <span><b>ציר זמן משולב</b> (כל השירים והחיבורים — לחץ על 🎧 בכל חיבור לשמיעת מעבר מדויק)</span>
-          <button class="btn-soft btn-sm" onclick="testNextTransition()">🎧 בדוק מעבר לשיר הבא</button>
-        </div>
-        <div class="master-track" id="masterTrack">
-          <span style="color:var(--text-muted); font-size:0.82rem; margin:auto;">כאן יופיעו כל השירים והקטעים מחוברים זה אחר זה עם כפתורי בדיקת מעבר</span>
+        <!-- Stereo VU Meters -->
+        <div class="vu-column" title="מד עוצמת שמע בזמן אמת">
+          <div class="vu-bar-track"><div class="vu-fill" id="vuLeft"></div></div>
+          <div class="vu-bar-track"><div class="vu-fill" id="vuRight"></div></div>
         </div>
       </div>
 
-      <!-- סרגל ניגון -->
-      <div class="transport-row">
-        <div class="btn-zoom" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <button class="btn-amber" id="playClipBtn" onclick="togglePlayClip()">▶ נגן קטע נבחר</button>
-          <button class="btn-primary" id="playAllBtn" onclick="togglePlayAllSequence()">⏩ נגן הכל ברצף</button>
-          <button class="btn-soft" onclick="pausePlayback()">⏸ השהה במקום</button>
-          <button class="btn-soft btn-sm" onclick="skipSeconds(-5)">⏪ -5</button>
-          <button class="btn-soft btn-sm" onclick="skipSeconds(5)">+5 ⏩</button>
-          <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82rem; font-weight:700; cursor:pointer;">
-            <input type="checkbox" id="loopCheck" style="accent-color:var(--primary);"> חזרה בלופ
+      <!-- ציר זמן משולב -->
+      <div class="sequence-dock">
+        <div class="sequence-top">
+          <span><b>ציר זמן משולב</b> — לחץ על <b>🎧</b> בכל חיבור להאזנה ממוקדת למעבר שבין השירים</span>
+          <button class="btn-tactile btn-compact" onclick="testNextTransition()">🎧 בדוק מעבר לשיר הבא</button>
+        </div>
+        <div class="sequence-rail" id="masterSequenceRail">
+          <span style="color:var(--text-dim); font-size:0.82rem; margin:auto;">כאן יופיעו כל השירים והקטעים מחוברים זה אחר זה</span>
+        </div>
+      </div>
+
+      <!-- בקרת ניגון חומרתית -->
+      <div class="transport-console">
+        <div class="transport-buttons">
+          <button class="btn-amber-pro" id="playClipBtn" onclick="togglePlayClip()">▶ נגן קטע נבחר</button>
+          <button class="btn-blue-pro" id="playAllBtn" onclick="togglePlayAllSequence()">⏩ נגן הכל ברצף</button>
+          <button class="btn-tactile" onclick="pausePlayback()">⏸ השהה במקום</button>
+          <button class="btn-tactile btn-compact" onclick="skipSeconds(-5)">⏪ -5</button>
+          <button class="btn-tactile btn-compact" onclick="skipSeconds(5)">+5 ⏩</button>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:700; cursor:pointer; padding-right:4px;">
+            <input type="checkbox" id="loopCheck" style="accent-color:var(--accent-blue); width:15px; height:15px;"> לופ
           </label>
         </div>
 
-        <div class="clock-and-vol">
+        <div style="display:flex; align-items:center; gap:12px;">
           <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:0.9rem;">🔊</span>
-            <input type="range" id="masterVol" min="0" max="1.5" step="0.05" value="1" oninput="updateMasterVolume(this.value)" style="width:75px;">
+            <span>🔊</span>
+            <input type="range" id="masterVol" min="0" max="1.5" step="0.05" value="1" oninput="updateMasterVolume(this.value)" style="width:72px;">
           </div>
-          <div class="digital-clock" id="liveClock">00:00.00</div>
+          <div class="digital-oled" id="liveClock">00:00.00</div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- צד שמאל: רשימת השירים והקטעים לחיבור -->
-    <aside class="card playlist-panel">
-      <div class="card-header" style="margin-bottom:4px;">
-        <div class="card-title">רשימת השירים והקטעים (לפי סדר)</div>
+    <!-- מודול רשימת שירים וקטעים -->
+    <aside class="glass-module">
+      <div class="module-header">
+        <div class="module-label"><span class="dot"></span><span>רשימת שירים וקטעים</span></div>
       </div>
 
-      <button class="btn-primary" style="width:100%; padding:11px;" onclick="document.getElementById('fileInput').click()">
+      <button class="btn-blue-pro" style="width:100%; padding:12px; border-radius:16px;" onclick="document.getElementById('fileInput').click()">
         ➕ הוסף שירים מהמחשב
       </button>
       <input type="file" id="fileInput" accept="audio/*" multiple hidden>
 
-      <div class="playlist-items" id="playlistContainer"></div>
+      <div class="rack-list" id="playlistContainer"></div>
 
-      <div class="playlist-actions-grid">
-        <button class="btn-soft btn-sm" onclick="moveItem(-1)">▲ למעלה</button>
-        <button class="btn-soft btn-sm" onclick="moveItem(1)">▼ למטה</button>
-        <button class="btn-soft btn-sm" onclick="duplicateSelected()">📋 שכפל קטע</button>
-        <button class="btn-soft btn-sm" onclick="splitAtPlayhead()">✂️ פצל בנקודת הסמן</button>
-        <button class="btn-danger btn-sm" onclick="removeSelected()">🗑️ הסר קטע</button>
-        <button class="btn-soft btn-sm" onclick="clearAllItems()">נקה הכל</button>
+      <div class="rack-tools">
+        <button class="btn-tactile btn-compact" onclick="moveItem(-1)">▲ הזז למעלה</button>
+        <button class="btn-tactile btn-compact" onclick="moveItem(1)">▼ הזז למטה</button>
+        <button class="btn-tactile btn-compact" onclick="duplicateSelected()">📋 שכפל קטע</button>
+        <button class="btn-tactile btn-compact" onclick="splitAtPlayhead()">✂️ פצל בסמן</button>
+        <button class="btn-crimson-soft btn-compact" onclick="removeSelected()">🗑️ הסר קטע</button>
+        <button class="btn-tactile btn-compact" onclick="clearAllItems()">נקה הכל</button>
       </div>
     </aside>
   </div>
 
-  <!-- חלק תחתון: כיוון מדויק + מעברים וייצוא -->
-  <div class="bottom-panels">
-    <!-- כיוון מדויק להתחלה, סוף, עמעום ועוצמה -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">כיוון מדויק לקטע הנבחר (התחלה, סוף, עמעום ועוצמה)</div>
+  <!-- חלק תחתון: כיוון מדויק + חוגות אולפן + מעברים וייצוא -->
+  <div class="lower-deck">
+    <section class="glass-module">
+      <div class="module-header">
+        <div class="module-label"><span class="dot"></span><span>כיוון מדויק ועמעום אולפן</span></div>
         <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:0.86rem; font-weight:800; color:var(--amber);">אורך חיתוך: <span id="clipCutDur">00:00.00</span></span>
-          <button class="btn-soft btn-sm" onclick="resetClipBounds()">אפס חיתוך לשיר המלא</button>
+          <span style="font-size:0.86rem; font-weight:800; color:var(--accent-amber);">אורך חיתוך: <span id="clipCutDur">00:00.00</span></span>
+          <button class="btn-tactile btn-compact" onclick="resetClipBounds()">אפס לשיר המלא</button>
         </div>
       </div>
 
-      <div class="precision-grid">
+      <div class="bounds-grid">
         <!-- התחלה -->
-        <div class="control-group">
-          <div class="control-label"><span>נקודת התחלה</span><span>דיוק 0.01 שנ׳</span></div>
-          <div class="nudge-row">
-            <button class="btn-soft btn-sm" onclick="nudgeBound('start', -1)">-1</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('start', -0.1)">-0.1</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('start', -0.01)">-0.01</button>
-            <input type="text" class="time-input" id="startInput" value="00:00.00" onchange="manualTimeChange('start', this.value)">
-            <button class="btn-soft btn-sm" onclick="nudgeBound('start', 0.01)">+0.01</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('start', 0.1)">+0.1</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('start', 1)">+1</button>
-            <button class="btn-primary btn-sm" onclick="setBoundToCursor('start')">קבע בסמן</button>
+        <div class="bound-box">
+          <div class="bound-box-top"><span>נקודת התחלה</span><span>דיוק 0.01 שנ׳</span></div>
+          <div class="step-controls">
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('start', -1)">-1</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('start', -0.1)">-0.1</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('start', -0.01)">-0.01</button>
+            <input type="text" class="oled-time-input" id="startInput" value="00:00.00" onchange="manualTimeChange('start', this.value)">
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('start', 0.01)">+0.01</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('start', 0.1)">+0.1</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('start', 1)">+1</button>
+            <button class="btn-blue-pro btn-compact" onclick="setBoundToCursor('start')">קבע בסמן</button>
           </div>
         </div>
 
         <!-- סוף -->
-        <div class="control-group">
-          <div class="control-label"><span>נקודת סיום</span><span>דיוק 0.01 שנ׳</span></div>
-          <div class="nudge-row">
-            <button class="btn-soft btn-sm" onclick="nudgeBound('end', -1)">-1</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('end', -0.1)">-0.1</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('end', -0.01)">-0.01</button>
-            <input type="text" class="time-input" id="endInput" value="00:00.00" onchange="manualTimeChange('end', this.value)">
-            <button class="btn-soft btn-sm" onclick="nudgeBound('end', 0.01)">+0.01</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('end', 0.1)">+0.1</button>
-            <button class="btn-soft btn-sm" onclick="nudgeBound('end', 1)">+1</button>
-            <button class="btn-primary btn-sm" onclick="setBoundToCursor('end')">קבע בסמן</button>
-          </div>
-        </div>
-
-        <!-- עמעום ועוצמה -->
-        <div class="control-group" style="grid-column: 1 / -1;">
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-            <div>
-              <div class="control-label"><span>כניסה הדרגתית (Fade In)</span><b id="fadeInLabel">0.00 שנ׳</b></div>
-              <input type="range" id="fadeInRange" min="0" max="8" step="0.1" value="0" style="width:100%;" oninput="updateClipEffect('fadeIn', parseFloat(this.value))">
-            </div>
-            <div>
-              <div class="control-label"><span>יציאה הדרגתית (Fade Out)</span><b id="fadeOutLabel">0.00 שנ׳</b></div>
-              <input type="range" id="fadeOutRange" min="0" max="8" step="0.1" value="0" style="width:100%;" oninput="updateClipEffect('fadeOut', parseFloat(this.value))">
-            </div>
-            <div>
-              <div class="control-label"><span>עוצמת שמע לקטע (Gain)</span><b id="gainLabel">100%</b></div>
-              <input type="range" id="gainRange" min="0.1" max="2.0" step="0.05" value="1" style="width:100%;" oninput="updateClipEffect('gain', parseFloat(this.value))">
-            </div>
+        <div class="bound-box">
+          <div class="bound-box-top"><span>נקודת סיום</span><span>דיוק 0.01 שנ׳</span></div>
+          <div class="step-controls">
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('end', -1)">-1</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('end', -0.1)">-0.1</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('end', -0.01)">-0.01</button>
+            <input type="text" class="oled-time-input" id="endInput" value="00:00.00" onchange="manualTimeChange('end', this.value)">
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('end', 0.01)">+0.01</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('end', 0.1)">+0.1</button>
+            <button class="btn-tactile btn-compact" onclick="nudgeBound('end', 1)">+1</button>
+            <button class="btn-blue-pro btn-compact" onclick="setBoundToCursor('end')">קבע בסמן</button>
           </div>
         </div>
       </div>
 
-      <!-- סרגל שמירה וסגירה -->
-      <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);" class="export-flex">
+      <!-- חוגות סיבוביות פיזיות (Fade In, Fade Out, Gain) -->
+      <div class="knobs-rack">
+        <div class="knob-unit">
+          <div class="rotary-dial" id="knobFadeIn" data-prop="fadeIn" data-min="0" data-max="8" data-step="0.1" data-val="0"></div>
+          <div class="knob-val-badge" id="valFadeIn">0.00 שנ׳</div>
+          <div class="knob-title">כניסה הדרגתית (Fade In)</div>
+        </div>
+
+        <div class="knob-unit">
+          <div class="rotary-dial" id="knobFadeOut" data-prop="fadeOut" data-min="0" data-max="8" data-step="0.1" data-val="0"></div>
+          <div class="knob-val-badge" id="valFadeOut">0.00 שנ׳</div>
+          <div class="knob-title">דעיכה בסיום (Fade Out)</div>
+        </div>
+
+        <div class="knob-unit">
+          <div class="rotary-dial" id="knobGain" data-prop="gain" data-min="0.1" data-max="2.0" data-step="0.05" data-val="1"></div>
+          <div class="knob-val-badge" id="valGain">100%</div>
+          <div class="knob-title">עוצמת שמע (Gain)</div>
+        </div>
+      </div>
+
+      <!-- סרגל ייצוא ושמירה -->
+      <div class="export-bar">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-          <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">מה לייצא:</span>
           <select id="exportScope">
-            <option value="merged">חבר את כל הקטעים ברשימה לקובץ אחד</option>
-            <option value="single">שמור רק את הקטע הנבחר כעת</option>
+            <option value="merged">חבר את כל הקטעים לקובץ אחד</option>
+            <option value="single">שמור רק את הקטע הנבחר</option>
             <option value="separate">שמור כל קטע כקובץ נפרד</option>
           </select>
 
-          <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">איכות:</span>
           <select id="exportQuality">
-            <option value="wav16">WAV Studio (איכות אולפן מקסימלית ללא דחיסה)</option>
-            <option value="wavMono">WAV חסכוני (Mono 44.1kHz)</option>
+            <option value="wav16">WAV Studio (איכות אולפן 44.1kHz Stereo)</option>
+            <option value="wavMono">WAV חסכוני (Mono)</option>
           </select>
         </div>
 
-        <button class="btn-emerald" onclick="exportAudioFiles()">💾 שמור וסגור לתיקיית ההורדות</button>
+        <button class="btn-emerald-master" onclick="exportAudioFiles()">💾 שמור וסגור לתיקיית ההורדות</button>
       </div>
-    </div>
+    </section>
 
-    <!-- פאנל מעבר וחיבור בין הקטעים -->
-    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-      <div>
-        <div class="card-header">
-          <div class="card-title">מעבר וחיבור בין הקטעים</div>
+    <!-- פאנל מעברים וחיבור -->
+    <aside class="glass-module" style="justify-content:space-between;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="module-header">
+          <div class="module-label"><span class="dot"></span><span>מעברים וחיבור בין קטעים</span></div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div>
-            <div class="control-label" style="margin-bottom:5px;"><span>סוג מעבר בין שירים:</span></div>
-            <select id="transitionType" style="width:100%;" onchange="renderMasterTimeline()">
-              <option value="cut">חיבור רציף מיד (ללא הפסקה)</option>
-              <option value="crossfade">מיזוג הדרגתי חופף (Crossfade)</option>
-              <option value="gap">השהיה / שקט בין קטעים</option>
-            </select>
-          </div>
+        <div>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">סוג מעבר בין שירים:</div>
+          <select id="transitionType" style="width:100%;" onchange="renderMasterSequence()">
+            <option value="cut">חיבור רציף מיידי (ללא הפסקה)</option>
+            <option value="crossfade">מיזוג הדרגתי חופף (Crossfade)</option>
+            <option value="gap">השהיה / שקט בין קטעים</option>
+          </select>
+        </div>
 
-          <div>
-            <div class="control-label" style="margin-bottom:5px;">
-              <span>אורך מעבר / הפסקה (שניות):</span>
-              <b id="transDurLabel">2.00 שנ׳</b>
-            </div>
-            <input type="range" id="transitionDur" min="0.2" max="8" step="0.1" value="2" style="width:100%;" oninput="document.getElementById('transDurLabel').textContent = parseFloat(this.value).toFixed(2) + ' שנ׳'; renderMasterTimeline();">
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">
+            <span>אורך מעבר / הפסקה:</span>
+            <b id="transDurLabel" style="color:var(--accent-cyan);">2.00 שנ׳</b>
           </div>
+          <input type="range" id="transitionDur" min="0.2" max="8" step="0.1" value="2" style="width:100%;" oninput="document.getElementById('transDurLabel').textContent = parseFloat(this.value).toFixed(2) + ' שנ׳'; renderMasterSequence();">
         </div>
       </div>
 
-      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px; font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
-        💡 <b>טיפ מקצועי:</b> לחץ על כפתור האוזניות <b>🎧</b> בציר הזמן המשולב שבין שני קטעים כדי להאזין מיד למעבר ביניהם ולוודא שהקצב יושב בול.
+      <div style="background:var(--module); border:1px solid var(--border-hairline); border-radius:16px; padding:12px; font-size:0.8rem; color:var(--text-secondary); line-height:1.55;">
+        🎛️ <b>שליטה בחוגות:</b> גרור עם העכבר או האצבע כלפי מעלה/מטה על החוגות הסיבוביות כדי לכוון Fade In, Fade Out ועוצמת שמע בזמן אמת.
       </div>
-    </div>
+    </aside>
   </div>
 </div>
 
-<div class="toast" id="toast">✅ נשמר בהצלחה בתיקיית ההורדות!</div>
+<div class="toast-pill" id="toast">✅ נשמר בהצלחה בתיקיית ההורדות!</div>
 
 <script>
-  const PALETTE = ['#2b7fff', '#00d68f', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#f97316'];
+  const PALETTE = ['#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
 
   let audioCtx = null;
   let masterGainNode = null;
+  let analyserNode = null;
 
-  // מערך הקטעים/שירים ברשימה:
-  // { id, title, buffer, peaks, duration, start, end, fadeIn, fadeOut, gain, color }
   let items = [];
   let selectedId = null;
 
-  // מצב ניגון
   let isPlaying = false;
-  let playMode = 'clip'; // 'clip' | 'sequence'
-  let cursorTime = 0; // מיקום הסמן בשיר הנבחר (בשניות)
+  let playMode = 'clip';
+  let cursorTime = 0;
   let zoom = 1;
 
   let activeNodes = [];
@@ -940,24 +1099,24 @@
   let playLimitEnd = 0;
   let seqSchedule = [];
   let rafId = null;
-  let dragTarget = null; // 'playhead' | 'start' | 'end'
+  let dragTarget = null;
 
-  // החלפת מצב חשוך / בהיר
+  // החלפת מצב חשוך / רגיל
   function toggleTheme() {
     const html = document.documentElement;
     const isDark = html.getAttribute('data-theme') === 'dark';
     const next = isDark ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
-    document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️ מצב רגיל' : '🌙 מצב חשוך';
+    document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ מצב רגיל' : '🌙 מצב חשוך';
     drawAllCanvases();
   }
 
   function dismissBanner() {
     const b = document.getElementById('welcomeBanner');
-    b.style.transition = '0.25s ease';
+    b.style.transition = '0.28s ease';
     b.style.opacity = '0';
-    b.style.transform = 'translateY(-12px)';
-    setTimeout(() => b.style.display = 'none', 250);
+    b.style.transform = 'translateY(-14px)';
+    setTimeout(() => b.style.display = 'none', 270);
   }
 
   function showToast(msg) {
@@ -971,7 +1130,10 @@
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       masterGainNode = audioCtx.createGain();
-      masterGainNode.connect(audioCtx.destination);
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 256;
+      masterGainNode.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
     }
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
@@ -980,14 +1142,70 @@
     if (masterGainNode) masterGainNode.gain.value = parseFloat(val);
   }
 
-  // גרירה והעלאת קבצים
-  const waveScroll = document.getElementById('waveScroll');
-  waveScroll.ondragover = e => { e.preventDefault(); };
-  waveScroll.ondrop = e => {
+  // אתחול חוגות סיבוביות פיזיות (Rotary Knobs)
+  function initRotaryKnobs() {
+    document.querySelectorAll('.rotary-dial').forEach(dial => {
+      let startY = 0;
+      let startVal = 0;
+      const prop = dial.dataset.prop;
+      const min = parseFloat(dial.dataset.min);
+      const max = parseFloat(dial.dataset.max);
+      const step = parseFloat(dial.dataset.step);
+
+      const onMove = e => {
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const deltaY = startY - clientY;
+        const range = max - min;
+        let nextVal = startVal + (deltaY / 110) * range;
+        nextVal = Math.round(nextVal / step) * step;
+        nextVal = Math.max(min, Math.min(max, nextVal));
+        applyKnobValue(prop, nextVal);
+      };
+
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      };
+
+      dial.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        startY = e.touches ? e.touches[0].clientY : e.clientY;
+        startVal = parseFloat(dial.dataset.val) || 0;
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    });
+  }
+
+  function applyKnobValue(prop, val) {
+    const sel = getSelectedItem();
+    if (sel) sel[prop] = val;
+    syncKnobsVisual(prop, val);
+    drawAllCanvases();
+  }
+
+  function syncKnobsVisual(prop, val) {
+    const map = { fadeIn: 'knobFadeIn', fadeOut: 'knobFadeOut', gain: 'knobGain' };
+    const dial = document.getElementById(map[prop]);
+    if (!dial) return;
+    dial.dataset.val = val;
+    const min = parseFloat(dial.dataset.min);
+    const max = parseFloat(dial.dataset.max);
+    const ratio = (val - min) / (max - min);
+    const deg = -135 + ratio * 270;
+    dial.style.transform = `rotate(${deg}deg)`;
+
+    if (prop === 'fadeIn') document.getElementById('valFadeIn').textContent = val.toFixed(2) + ' שנ׳';
+    if (prop === 'fadeOut') document.getElementById('valFadeOut').textContent = val.toFixed(2) + ' שנ׳';
+    if (prop === 'gain') document.getElementById('valGain').textContent = Math.round(val * 100) + '%';
+  }
+
+  // העלאת קבצים
+  const waveHousing = document.getElementById('waveHousing');
+  waveHousing.ondragover = e => e.preventDefault();
+  waveHousing.ondrop = e => {
     e.preventDefault();
-    if (e.dataTransfer.files && e.dataTransfer.files.length) {
-      handleFilesUpload(e.dataTransfer.files);
-    }
+    if (e.dataTransfer.files && e.dataTransfer.files.length) handleFilesUpload(e.dataTransfer.files);
   };
 
   document.getElementById('fileInput').onchange = e => {
@@ -1024,7 +1242,7 @@
       }
     }
     if (items.length > 0) {
-      document.getElementById('emptyOverlay').style.display = 'none';
+      document.getElementById('dropOverlay').style.display = 'none';
       if (!getSelectedItem()) selectedId = items[0].id;
       selectItem(selectedId);
     }
@@ -1059,26 +1277,23 @@
       document.getElementById('activeTrackLabel').textContent = `— ${item.title} (${formatTime(item.duration)})`;
       document.getElementById('startInput').value = formatTime(item.start);
       document.getElementById('endInput').value = formatTime(item.end);
-      document.getElementById('fadeInRange').value = item.fadeIn;
-      document.getElementById('fadeInLabel').textContent = item.fadeIn.toFixed(2) + ' שנ׳';
-      document.getElementById('fadeOutRange').value = item.fadeOut;
-      document.getElementById('fadeOutLabel').textContent = item.fadeOut.toFixed(2) + ' שנ׳';
-      document.getElementById('gainRange').value = item.gain;
-      document.getElementById('gainLabel').textContent = Math.round(item.gain * 100) + '%';
+      syncKnobsVisual('fadeIn', item.fadeIn);
+      syncKnobsVisual('fadeOut', item.fadeOut);
+      syncKnobsVisual('gain', item.gain);
     } else {
-      document.getElementById('activeTrackLabel').textContent = '— לא נבחר שיר';
+      document.getElementById('activeTrackLabel').textContent = '— ממתין לטעינת שיר';
     }
     refreshAllUI();
   }
 
   function refreshAllUI() {
     renderPlaylist();
-    renderMasterTimeline();
-    updateStats();
+    renderMasterSequence();
+    updateTelemetry();
     drawAllCanvases();
   }
 
-  function updateStats() {
+  function updateTelemetry() {
     document.getElementById('statCount').textContent = items.length;
     const transType = document.getElementById('transitionType').value;
     const transDur = parseFloat(document.getElementById('transitionDur').value);
@@ -1099,43 +1314,41 @@
     document.getElementById('liveClock').textContent = formatTime(cursorTime);
   }
 
-  // רשימת השירים בצד
   function renderPlaylist() {
     const box = document.getElementById('playlistContainer');
     box.innerHTML = '';
     if (!items.length) {
-      box.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.84rem; padding:24px 8px;">אין קטעים ברשימה</div>';
+      box.innerHTML = '<div style="text-align:center; color:var(--text-dim); font-size:0.84rem; padding:28px 8px;">הרשימה ריקה כרגע</div>';
       return;
     }
 
     items.forEach((it, idx) => {
       const el = document.createElement('div');
-      el.className = 'track-item' + (it.id === selectedId ? ' active' : '');
+      el.className = 'rack-card' + (it.id === selectedId ? ' active' : '');
       el.onclick = () => selectItem(it.id);
       const cutLen = round2(it.end - it.start);
       el.innerHTML = `
-        <div class="track-item-top">
+        <div class="rack-card-head">
           <div style="display:flex; align-items:center; gap:8px; overflow:hidden;">
-            <span class="track-dot" style="background:${it.color}"></span>
+            <span style="width:10px; height:10px; border-radius:50%; background:${it.color}; box-shadow:0 0 8px ${it.color}; flex-shrink:0;"></span>
             <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${idx + 1}. ${it.title}</span>
           </div>
-          <span style="color:var(--cyan); font-size:0.78rem;">${formatTime(cutLen)}</span>
+          <span style="color:var(--accent-cyan); font-size:0.8rem;">${formatTime(cutLen)}</span>
         </div>
-        <div class="track-item-sub">חיתוך: ${formatTime(it.start)} ← ${formatTime(it.end)} (מקור: ${formatTime(it.duration)})</div>
+        <div style="font-size:0.76rem; color:var(--text-secondary); font-variant-numeric:tabular-nums;">
+          חיתוך: ${formatTime(it.start)} ← ${formatTime(it.end)}
+        </div>
       `;
       box.appendChild(el);
     });
   }
 
-  // פעולות על הרשימה: הזזה, שכפול, פיצול בנקודת הסמן, הסרה
   function moveItem(dir) {
     const idx = items.findIndex(x => x.id === selectedId);
     if (idx < 0) return;
     const target = idx + dir;
     if (target < 0 || target >= items.length) return;
-    const temp = items[idx];
-    items[idx] = items[target];
-    items[target] = temp;
+    [items[idx], items[target]] = [items[target], items[idx]];
     refreshAllUI();
   }
 
@@ -1163,8 +1376,7 @@
     }
     const splitPoint = round2(cursorTime);
     const idx = items.findIndex(x => x.id === sel.id);
-
-    const secondPart = {
+    const second = {
       ...sel,
       id: Date.now() + Math.random(),
       title: sel.title + ' (חלק 2)',
@@ -1173,23 +1385,17 @@
       color: PALETTE[(items.length + 1) % PALETTE.length]
     };
     sel.end = splitPoint;
-    items.splice(idx + 1, 0, secondPart);
+    items.splice(idx + 1, 0, second);
     selectItem(sel.id);
-    showToast('✂️ השיר פוצל לשני קטעים בנקודת הסמן!');
+    showToast('✂️ השיר פוצל לשני קטעים בנקודת הסמן');
   }
 
   function removeSelected() {
     if (!items.length) return;
     pausePlayback();
     items = items.filter(x => x.id !== selectedId);
-    if (items.length > 0) {
-      selectItem(items[0].id);
-    } else {
-      selectedId = null;
-      cursorTime = 0;
-      document.getElementById('emptyOverlay').style.display = 'flex';
-      refreshAllUI();
-    }
+    if (items.length > 0) selectItem(items[0].id);
+    else clearAllItems();
   }
 
   function clearAllItems() {
@@ -1197,76 +1403,63 @@
     items = [];
     selectedId = null;
     cursorTime = 0;
-    document.getElementById('emptyOverlay').style.display = 'flex';
+    document.getElementById('dropOverlay').style.display = 'flex';
     refreshAllUI();
   }
 
-  // ציר זמן משולב + כפתורי 🎧 לבדיקת מעבר
-  function renderMasterTimeline() {
-    const track = document.getElementById('masterTrack');
-    track.innerHTML = '';
+  function renderMasterSequence() {
+    const rail = document.getElementById('masterSequenceRail');
+    rail.innerHTML = '';
     if (!items.length) {
-      track.innerHTML = '<span style="color:var(--text-muted); font-size:0.82rem; margin:auto;">כאן יופיעו כל השירים והקטעים מחוברים זה אחר זה עם כפתורי בדיקת מעבר</span>';
+      rail.innerHTML = '<span style="color:var(--text-dim); font-size:0.82rem; margin:auto;">כאן יופיעו כל השירים והקטעים מחוברים זה אחר זה</span>';
       return;
     }
 
     items.forEach((it, idx) => {
       const dur = Math.max(0.1, it.end - it.start);
-      const block = document.createElement('div');
-      block.className = 'master-block' + (it.id === selectedId ? ' selected' : '');
-      block.style.background = it.color;
-      block.style.width = Math.max(110, Math.min(280, dur * 4)) + 'px';
-      block.onclick = () => selectItem(it.id);
-      block.innerHTML = `
-        <div class="m-title">${idx + 1}. ${it.title}</div>
-        <div class="m-dur">${formatTime(dur)}</div>
-      `;
-      track.appendChild(block);
+      const pill = document.createElement('div');
+      pill.className = 'seq-clip-pill' + (it.id === selectedId ? ' selected' : '');
+      pill.style.background = `linear-gradient(135deg, ${it.color}, ${it.color}bb)`;
+      pill.style.width = Math.max(120, Math.min(280, dur * 4)) + 'px';
+      pill.onclick = () => selectItem(it.id);
+      pill.innerHTML = `<div class="t">${idx + 1}. ${it.title}</div><div class="d">${formatTime(dur)}</div>`;
+      rail.appendChild(pill);
 
       if (idx < items.length - 1) {
-        const btn = document.createElement('button');
-        btn.className = 'transition-node';
-        btn.title = 'לחץ לשמיעת המעבר המדויק בין קטע ' + (idx + 1) + ' לקטע ' + (idx + 2);
-        btn.textContent = '🎧';
-        btn.onclick = () => previewTransitionBetween(idx, idx + 1);
-        track.appendChild(btn);
+        const cue = document.createElement('button');
+        cue.className = 'cue-bridge-btn';
+        cue.title = 'לחץ להאזנה מדויקת למעבר שבין הקטעים';
+        cue.textContent = '🎧';
+        cue.onclick = () => previewTransitionBetween(idx, idx + 1);
+        rail.appendChild(cue);
       }
     });
   }
 
-  // זום ומיקוד
   function setZoom(val) {
     zoom = Math.max(1, Math.min(15, val));
     document.getElementById('zoomSlider').value = zoom;
-    document.getElementById('zoomBadge').textContent = zoom.toFixed(1) + 'x';
+    document.getElementById('zoomReadout').textContent = zoom.toFixed(1) + 'x';
     document.getElementById('waveStage').style.width = (zoom * 100) + '%';
     drawAllCanvases();
   }
 
-  function stepZoom(delta) {
-    setZoom(zoom + delta);
-  }
+  function stepZoom(d) { setZoom(zoom + d); }
 
-  function focusOnSelection() {
+  function focusSelection() {
     const sel = getSelectedItem();
     if (!sel) return;
     const ratio = (sel.end - sel.start) / sel.duration;
-    const targetZoom = Math.max(1, Math.min(15, 0.85 / Math.max(0.05, ratio)));
-    setZoom(targetZoom);
+    setZoom(Math.max(1, Math.min(15, 0.85 / Math.max(0.05, ratio))));
     const stage = document.getElementById('waveStage');
-    const scrollPos = (sel.start / sel.duration) * stage.scrollWidth - 40;
-    waveScroll.scrollLeft = Math.max(0, scrollPos);
+    waveHousing.scrollLeft = Math.max(0, (sel.start / sel.duration) * stage.scrollWidth - 40);
   }
 
-  // כיוון גבולות החיתוך ואפקטים
   function nudgeBound(edge, delta) {
     const sel = getSelectedItem();
     if (!sel) return;
-    if (edge === 'start') {
-      sel.start = round2(Math.max(0, Math.min(sel.start + delta, sel.end - 0.05)));
-    } else {
-      sel.end = round2(Math.min(sel.duration, Math.max(sel.end + delta, sel.start + 0.05)));
-    }
+    if (edge === 'start') sel.start = round2(Math.max(0, Math.min(sel.start + delta, sel.end - 0.05)));
+    else sel.end = round2(Math.min(sel.duration, Math.max(sel.end + delta, sel.start + 0.05)));
     syncInputsAndUI();
   }
 
@@ -1275,22 +1468,16 @@
     if (!sel) return;
     const sec = parseTime(str);
     if (isNaN(sec)) { syncInputsAndUI(); return; }
-    if (edge === 'start') {
-      sel.start = round2(Math.max(0, Math.min(sec, sel.end - 0.05)));
-    } else {
-      sel.end = round2(Math.min(sel.duration, Math.max(sec, sel.start + 0.05)));
-    }
+    if (edge === 'start') sel.start = round2(Math.max(0, Math.min(sec, sel.end - 0.05)));
+    else sel.end = round2(Math.min(sel.duration, Math.max(sec, sel.start + 0.05)));
     syncInputsAndUI();
   }
 
   function setBoundToCursor(edge) {
     const sel = getSelectedItem();
     if (!sel) return;
-    if (edge === 'start' && cursorTime < sel.end - 0.05) {
-      sel.start = round2(cursorTime);
-    } else if (edge === 'end' && cursorTime > sel.start + 0.05) {
-      sel.end = round2(cursorTime);
-    }
+    if (edge === 'start' && cursorTime < sel.end - 0.05) sel.start = round2(cursorTime);
+    else if (edge === 'end' && cursorTime > sel.start + 0.05) sel.end = round2(cursorTime);
     syncInputsAndUI();
   }
 
@@ -1302,16 +1489,6 @@
     syncInputsAndUI();
   }
 
-  function updateClipEffect(prop, val) {
-    const sel = getSelectedItem();
-    if (!sel) return;
-    sel[prop] = val;
-    if (prop === 'fadeIn') document.getElementById('fadeInLabel').textContent = val.toFixed(2) + ' שנ׳';
-    if (prop === 'fadeOut') document.getElementById('fadeOutLabel').textContent = val.toFixed(2) + ' שנ׳';
-    if (prop === 'gain') document.getElementById('gainLabel').textContent = Math.round(val * 100) + '%';
-    drawAllCanvases();
-  }
-
   function syncInputsAndUI() {
     const sel = getSelectedItem();
     if (sel) {
@@ -1321,13 +1498,13 @@
     refreshAllUI();
   }
 
-  // ציור גל הקול + Minimap
+  // ציור גל קול סימטרי (Mirrored Waveform) + Minimap
   function drawAllCanvases() {
-    drawMainWave();
+    drawMirroredWaveform();
     drawMinimap();
   }
 
-  function drawMainWave() {
+  function drawMirroredWaveform() {
     const canvas = document.getElementById('waveCanvas');
     const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
@@ -1347,38 +1524,44 @@
     const x1 = (sel.start / dur) * w;
     const x2 = (sel.end / dur) * w;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const midY = h / 2;
 
-    // רקע אזור החיתוך
-    ctx.fillStyle = 'rgba(43, 127, 255, 0.16)';
+    // קו אמצע עדין
+    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.08)';
+    ctx.fillRect(0, midY, w, 1);
+
+    // אזור בחירה מואר
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.14)';
     ctx.fillRect(x1, 0, x2 - x1, h);
 
-    // גלי קול
+    // ציור גלי קול סימטריים
     const barW = w / sel.peaks.length;
     for (let i = 0; i < sel.peaks.length; i++) {
       const t = (i / sel.peaks.length) * dur;
       const inBounds = t >= sel.start && t <= sel.end;
-      const barH = Math.max(2, sel.peaks[i] * (h - 24) * 0.85 * Math.min(1.3, sel.gain));
-      const y = (h - barH) / 2;
+      const amp = Math.max(2, sel.peaks[i] * (midY - 14) * Math.min(1.3, sel.gain));
 
       if (inBounds) {
         ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(i * barW, midY - amp, Math.max(1.2, barW - 0.7), amp);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.45)';
+        ctx.fillRect(i * barW, midY + 1, Math.max(1.2, barW - 0.7), amp * 0.85);
       } else {
-        ctx.fillStyle = isDark ? '#2a3449' : '#cbd5e1';
+        ctx.fillStyle = isDark ? '#263147' : '#cbd5e1';
+        ctx.fillRect(i * barW, midY - amp, Math.max(1.2, barW - 0.7), amp * 1.7);
       }
-      ctx.fillRect(i * barW, y, Math.max(1.2, barW - 0.7), barH);
     }
 
-    // ידיות התחלה וסיום
-    ctx.fillStyle = '#00d68f';
+    // גבולות התחלה וסיום זוהרים
+    ctx.fillStyle = '#10b981';
     ctx.fillRect(x1 - 1.5, 0, 3, h);
-    ctx.fillStyle = '#ff3b5c';
+    ctx.fillStyle = '#f43f5e';
     ctx.fillRect(x2 - 1.5, 0, 3, h);
 
-    // הקו הלבן הדק הנע (Playhead)
+    // קו ניגון לבן דק עם ראש אחיזה
     const px = Math.max(0, Math.min(w, (cursorTime / dur) * w));
     ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
     ctx.fillRect(px - 1, 0, 2, h);
-
     ctx.beginPath();
     ctx.arc(px, 10, 6, 0, Math.PI * 2);
     ctx.fill();
@@ -1409,11 +1592,11 @@
 
     const x1 = (sel.start / sel.duration) * w;
     const x2 = (sel.end / sel.duration) * w;
-    ctx.fillStyle = 'rgba(43, 127, 255, 0.32)';
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.34)';
     ctx.fillRect(x1, 0, x2 - x1, h);
 
     const px = (cursorTime / sel.duration) * w;
-    ctx.fillStyle = '#00d2ff';
+    ctx.fillStyle = '#06b6d4';
     ctx.fillRect(px - 1, 0, 2, h);
   }
 
@@ -1429,10 +1612,8 @@
   }
 
   document.getElementById('minimapBox').addEventListener('pointerdown', e => {
-    const sel = getSelectedItem();
-    if (!sel) return;
-    const t = pointerToSec(e, e.currentTarget);
-    seekCursor(t);
+    if (!getSelectedItem()) return;
+    seekCursor(pointerToSec(e, e.currentTarget));
   });
 
   waveCanvas.addEventListener('pointerdown', e => {
@@ -1441,19 +1622,9 @@
     const t = pointerToSec(e, waveCanvas);
     const tol = (sel.duration / zoom) * 0.022;
 
-    if (Math.abs(t - cursorTime) <= tol * 1.2) {
-      dragTarget = 'playhead';
-      seekCursor(t);
-      return;
-    }
-    if (Math.abs(t - sel.start) <= tol) {
-      dragTarget = 'start';
-      return;
-    }
-    if (Math.abs(t - sel.end) <= tol) {
-      dragTarget = 'end';
-      return;
-    }
+    if (Math.abs(t - cursorTime) <= tol * 1.2) { dragTarget = 'playhead'; seekCursor(t); return; }
+    if (Math.abs(t - sel.start) <= tol) { dragTarget = 'start'; return; }
+    if (Math.abs(t - sel.end) <= tol) { dragTarget = 'end'; return; }
     dragTarget = 'playhead';
     seekCursor(t);
   });
@@ -1463,15 +1634,9 @@
     const sel = getSelectedItem();
     if (!sel) return;
     const t = pointerToSec(e, waveCanvas);
-    if (dragTarget === 'playhead') {
-      seekCursor(t);
-    } else if (dragTarget === 'start') {
-      sel.start = round2(Math.max(0, Math.min(t, sel.end - 0.05)));
-      syncInputsAndUI();
-    } else if (dragTarget === 'end') {
-      sel.end = round2(Math.min(sel.duration, Math.max(t, sel.start + 0.05)));
-      syncInputsAndUI();
-    }
+    if (dragTarget === 'playhead') seekCursor(t);
+    else if (dragTarget === 'start') { sel.start = round2(Math.max(0, Math.min(t, sel.end - 0.05))); syncInputsAndUI(); }
+    else if (dragTarget === 'end') { sel.end = round2(Math.min(sel.duration, Math.max(t, sel.start + 0.05))); syncInputsAndUI(); }
   });
 
   window.addEventListener('pointerup', () => dragTarget = null);
@@ -1484,31 +1649,36 @@
     drawAllCanvases();
 
     if (isPlaying && playMode === 'clip') {
-      if (cursorTime >= sel.start && cursorTime < sel.end - 0.01) {
-        startSingleClipPlayback(sel, cursorTime, sel.end);
-      } else {
-        pausePlayback();
-      }
+      if (cursorTime >= sel.start && cursorTime < sel.end - 0.01) startSingleClipPlayback(sel, cursorTime, sel.end);
+      else pausePlayback();
     }
   }
 
   function skipSeconds(delta) {
-    const sel = getSelectedItem();
-    if (!sel) return;
-    seekCursor(cursorTime + delta);
+    if (getSelectedItem()) seekCursor(cursorTime + delta);
   }
 
-  // ניגון הקטע הנבחר בלבד (ועצירה מדויקת בסוף הקטע)
+  function updateVuMeters() {
+    if (!isPlaying || !analyserNode) {
+      document.getElementById('vuLeft').style.height = '4%';
+      document.getElementById('vuRight').style.height = '4%';
+      return;
+    }
+    const data = new Uint8Array(analyserNode.frequencyBinCount);
+    analyserNode.getByteFrequencyData(data);
+    let sum = 0;
+    for (let i = 0; i < data.length; i++) sum += data[i];
+    const avg = (sum / data.length) / 180;
+    const pct = Math.min(100, Math.max(6, Math.round(avg * 100)));
+    document.getElementById('vuLeft').style.height = pct + '%';
+    document.getElementById('vuRight').style.height = Math.min(100, pct * 0.94) + '%';
+  }
+
   function togglePlayClip() {
     const sel = getSelectedItem();
     if (!sel) return;
-    if (isPlaying && playMode === 'clip') {
-      pausePlayback();
-      return;
-    }
-    if (cursorTime < sel.start || cursorTime >= sel.end - 0.02) {
-      cursorTime = sel.start;
-    }
+    if (isPlaying && playMode === 'clip') { pausePlayback(); return; }
+    if (cursorTime < sel.start || cursorTime >= sel.end - 0.02) cursorTime = sel.start;
     startSingleClipPlayback(sel, cursorTime, sel.end);
   }
 
@@ -1524,17 +1694,16 @@
 
     const gainNode = audioCtx.createGain();
     const now = audioCtx.currentTime;
-    const clipTotal = item.end - item.start;
-
     gainNode.gain.setValueAtTime(item.gain, now);
+
     if (item.fadeIn > 0 && offsetSec < item.start + item.fadeIn) {
-      const remFade = (item.start + item.fadeIn) - offsetSec;
+      const rem = (item.start + item.fadeIn) - offsetSec;
       gainNode.gain.setValueAtTime(0.01, now);
-      gainNode.gain.linearRampToValueAtTime(item.gain, now + Math.min(remFade, dur));
+      gainNode.gain.linearRampToValueAtTime(item.gain, now + Math.min(rem, dur));
     }
     if (item.fadeOut > 0 && limitEndSec > item.end - item.fadeOut) {
-      const fadeStartOffset = Math.max(0, (item.end - item.fadeOut) - offsetSec);
-      gainNode.gain.setValueAtTime(item.gain, now + fadeStartOffset);
+      const fStart = Math.max(0, (item.end - item.fadeOut) - offsetSec);
+      gainNode.gain.setValueAtTime(item.gain, now + fStart);
       gainNode.gain.linearRampToValueAtTime(0.001, now + dur);
     }
 
@@ -1578,27 +1747,21 @@
       cursorTime = pos;
       document.getElementById('liveClock').textContent = formatTime(cursorTime);
       drawAllCanvases();
+      updateVuMeters();
       rafId = requestAnimationFrame(loop);
     };
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
   }
 
-  // ניגון כל הרשימה ברצף + בדיקת מעבר מדויקת
   function togglePlayAllSequence() {
     if (!items.length) return;
-    if (isPlaying && playMode === 'sequence') {
-      pausePlayback();
-      return;
-    }
-    playSequenceFromIndex(0, 0);
+    if (isPlaying && playMode === 'sequence') { pausePlayback(); return; }
+    playSequenceSubset(items.map(it => ({ item: it, start: it.start, end: it.end })));
   }
 
   function testNextTransition() {
-    if (items.length < 2) {
-      showToast('⚠️ הוסף לפחות 2 קטעים לרשימה כדי לבדוק מעבר');
-      return;
-    }
+    if (items.length < 2) { showToast('⚠️ הוסף לפחות 2 קטעים לבדיקת מעבר'); return; }
     const idx = Math.max(0, items.findIndex(x => x.id === selectedId));
     const nextIdx = idx < items.length - 1 ? idx + 1 : 0;
     previewTransitionBetween(idx, nextIdx);
@@ -1607,17 +1770,12 @@
   function previewTransitionBetween(idxA, idxB) {
     if (!items[idxA] || !items[idxB]) return;
     const itemA = items[idxA];
-    const startPreviewA = Math.max(itemA.start, itemA.end - 4);
+    const startA = Math.max(itemA.start, itemA.end - 4);
     playSequenceSubset([
-      { item: itemA, start: startPreviewA, end: itemA.end },
+      { item: itemA, start: startA, end: itemA.end },
       { item: items[idxB], start: items[idxB].start, end: Math.min(items[idxB].end, items[idxB].start + 4) }
     ]);
     showToast(`🎧 משמיע מעבר: ${itemA.title} ➔ ${items[idxB].title}`);
-  }
-
-  function playSequenceFromIndex(startIndex) {
-    const subset = items.slice(startIndex).map(it => ({ item: it, start: it.start, end: it.end }));
-    playSequenceSubset(subset);
   }
 
   function playSequenceSubset(list) {
@@ -1656,26 +1814,15 @@
       src.start(when, seg.start, dur);
       activeNodes.push(src);
 
-      seqSchedule.push({
-        itemId: it.id,
-        ctxStart: when,
-        ctxEnd: when + dur,
-        audioStart: seg.start
-      });
+      seqSchedule.push({ itemId: it.id, ctxStart: when, ctxEnd: when + dur, audioStart: seg.start });
 
       if (i === list.length - 1) {
-        src.onended = () => {
-          if (isPlaying && playMode === 'sequence') pausePlayback();
-        };
+        src.onended = () => { if (isPlaying && playMode === 'sequence') pausePlayback(); };
       }
 
-      if (transType === 'crossfade') {
-        when += Math.max(0.05, dur - cf);
-      } else if (transType === 'gap') {
-        when += dur + transDur;
-      } else {
-        when += dur;
-      }
+      if (transType === 'crossfade') when += Math.max(0.05, dur - cf);
+      else if (transType === 'gap') when += dur + transDur;
+      else when += dur;
     });
 
     isPlaying = true;
@@ -1690,12 +1837,13 @@
         if (selectedId !== cur.itemId) {
           selectedId = cur.itemId;
           renderPlaylist();
-          renderMasterTimeline();
+          renderMasterSequence();
         }
         cursorTime = cur.audioStart + (now - cur.ctxStart);
         document.getElementById('liveClock').textContent = formatTime(cursorTime);
         drawAllCanvases();
       }
+      updateVuMeters();
       rafId = requestAnimationFrame(tick);
     };
     if (rafId) cancelAnimationFrame(rafId);
@@ -1711,6 +1859,7 @@
     stopAllAudioNodes();
     if (rafId) cancelAnimationFrame(rafId);
     updatePlayButtons();
+    updateVuMeters();
     document.getElementById('liveClock').textContent = formatTime(cursorTime);
     drawAllCanvases();
   }
@@ -1725,17 +1874,11 @@
     document.getElementById('playAllBtn').textContent = (isPlaying && playMode === 'sequence') ? '⏸ מנגן רצף...' : '⏩ נגן הכל ברצף';
   }
 
-  // =========================================================
-  // ייצוא ושמירה לקובץ בתיקיית ההורדות (Downloads)
-  // =========================================================
+  // ייצוא ושמירה לתיקיית ההורדות
   async function exportAudioFiles() {
-    if (!items.length) {
-      showToast('⚠️ אין קטעים ברשימה לשמירה');
-      return;
-    }
+    if (!items.length) { showToast('⚠️ אין קטעים ברשימה לשמירה'); return; }
     const scope = document.getElementById('exportScope').value;
-    const quality = document.getElementById('exportQuality').value;
-    const mono = (quality === 'wavMono');
+    const mono = document.getElementById('exportQuality').value === 'wavMono';
 
     if (scope === 'single') {
       const sel = getSelectedItem();
@@ -1751,7 +1894,7 @@
       showToast(`✅ נשמרו ${items.length} קבצים בתיקיית ההורדות!`);
     } else {
       const blob = await renderListToWav(items, true, mono);
-      downloadFile(blob, `AudioStudio_Mix_${items.length}_tracks.wav`);
+      downloadFile(blob, `OneAudioLab_Mix_${items.length}_tracks.wav`);
       showToast('✅ המיקס המחובר נשמר בתיקיית ההורדות!');
     }
   }
@@ -1799,13 +1942,9 @@
       g.connect(offline.destination);
       src.start(cursor, it.start, d);
 
-      if (transType === 'crossfade') {
-        cursor += Math.max(0.05, d - Math.min(transDur, d * 0.4));
-      } else if (transType === 'gap') {
-        cursor += d + transDur;
-      } else {
-        cursor += d;
-      }
+      if (transType === 'crossfade') cursor += Math.max(0.05, d - Math.min(transDur, d * 0.4));
+      else if (transType === 'gap') cursor += d + transDur;
+      else cursor += d;
     });
 
     const rendered = await offline.startRendering();
@@ -1877,6 +2016,10 @@
 
   function round2(n) { return Math.round(n * 100) / 100; }
 
+  initRotaryKnobs();
+  syncKnobsVisual('fadeIn', 0);
+  syncKnobsVisual('fadeOut', 0);
+  syncKnobsVisual('gain', 1);
   window.addEventListener('resize', drawAllCanvases);
 </script>
 </body>
